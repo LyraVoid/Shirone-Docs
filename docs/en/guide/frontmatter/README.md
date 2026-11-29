@@ -38,6 +38,7 @@ Content begins here.
 | `series` | `string` | No | Parent series slug, linking to `content/series/<slug>.md` |
 | `seriesOrder` | `number` | No | Order index within the series (integer, falls back to published date) |
 | `draft` | `boolean` | No | `true` marks as draft (hidden in production builds) |
+| `hidden` | `boolean` | No | `true` marks as unlisted: excluded from all listings, archives, RSS, sitemap, and search, while remaining accessible via direct URL |
 | `updated` | `date` | No | Last updated date, triggers the "Last updated" banner |
 | `pinned` | `boolean` | No | `true` pins the post to the top of listings |
 | `lang` | `string` | No | Declares post language code (e.g. `en`, `zh_CN`) |
@@ -68,6 +69,7 @@ Content begins here.
 | Field | Behavior |
 | --- | --- |
 | `draft: true` | Draft state: excluded from production builds, visible in dev mode |
+| `hidden: true` | Unlisted state: excluded from dev and production listings, accessible via direct URL, emits `noindex` and excluded from sitemap and search index |
 | `pinned: true` | Pinned: displayed at the top of the post archive |
 | `updated` | Displays "Last updated at" banner on the article page |
 | `lang` | Explicitly specifies post language |

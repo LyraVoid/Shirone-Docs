@@ -38,6 +38,7 @@ draft: false
 | `series` | `string` | 否 | 所属系列 slug，关联 `content/series/<slug>.md` 连载专题 |
 | `seriesOrder` | `number` | 否 | 系列内展示顺位序号（整数），缺省按发布日期升序排序 |
 | `draft` | `boolean` | 否 | `true` 为草稿，不对访客可见 |
+| `hidden` | `boolean` | 否 | `true` 为未列出文章：不出现在任何列表、归档、RSS、站点地图与站内搜索中，但可通过直链访问 |
 | `updated` | `date` | 否 | 更新时间，触发文章页「最后更新」提示 |
 | `pinned` | `boolean` | 否 | `true` 时在列表置顶 |
 | `lang` | `string` | 否 | 声明文章语言（如 `en`、`zh_CN`） |
@@ -68,6 +69,7 @@ draft: false
 | 字段 | 效果 |
 | --- | --- |
 | `draft: true` | 草稿：生产构建不发布，dev 模式可见 |
+| `hidden: true` | 未列出：开发与生产列表均不显示，直链可访问，自动添加 `noindex` 并从站点地图与搜索索引剔除 |
 | `pinned: true` | 置顶：排在文章列表最前 |
 | `updated` | 填写后文章页显示「最后更新于」提示 |
 | `lang` | 声明文章语言，不影响界面语言 |
