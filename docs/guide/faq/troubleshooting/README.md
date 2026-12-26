@@ -77,6 +77,10 @@ permalink: /guide/faq/troubleshooting/
   排查顺序：DOM 是否正确（组件 class 是否存在）→ 样式表是否包含规则 → computed style 是否被覆盖（cascade layer / Typography 所有权）。检查顺序必须是 DOM → 样式表 → computed style → 缓存。
 :::
 
+### 图片加载失败
+
+文章封面等部分图片加载失败时会显示占位提示。如果提示里有 **重试**，点击即可重新加载原图。若仍然失败，检查图片地址是否有效，以及图源是否允许本站加载。
+
 ## 部署相关
 
 ::: collapse

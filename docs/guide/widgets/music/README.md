@@ -145,3 +145,7 @@ defaultMode: "sequence",  // 初始播放模式
 
   `defaultVolume` 只作用于首次初始化；访客调整后的音量由播放器运行时持有（会话内保持）。
 :::
+
+## 封面动效
+
+通过 `musicConfig.coverEffect`（独立内容仓库使用 `config/music.yaml`）选择封面动效。`rotating-cookie` 为默认的曲奇形旋转，`swaying-square` 为圆角方形轻摆。

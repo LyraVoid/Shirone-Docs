@@ -1,0 +1,118 @@
+---
+title: Changelog
+permalink: /en/changelog/
+---
+
+## Main branch updates after 2.0.6
+
+- Immersive reading keeps the reading layout when you navigate between posts in the site.
+- Article sharing adds direct link copying and native sharing where the browser supports it.
+- The post calendar adds a yearly heatmap and direct month navigation.
+- Display settings now use tabs and let readers adjust the background texture scale.
+- The music player adds cover animations and improves controls on narrow screens.
+- Post lists, archives, category navigation, and collection pages have updated layouts and filters.
+- Responsive images load more efficiently and can be retried after failure. The album lightbox opens at the selected photo.
+- Ordered and unordered list markers are visible inside Markdown containers.
+
+Feature guides · [Immersive reading](/en/guide/article/fab/) · [Article sharing](/en/guide/article/article-config/) · [Post calendar](/en/guide/widgets/basic-widgets/) · [Display textures](/en/guide/layout/site-config/) · [Music cover animations](/en/guide/widgets/music/) · [Image troubleshooting](/en/guide/faq/troubleshooting/)
+
+## 2.0.6 — 2026-12-22
+
+- Fixed: long Markdown tab titles show their full text on hover via a native `title` tooltip, without leaking sync values (#237, #238)
+- Fixed: restored blockquote typography and removed automatic quotes
+- Fixed: Mermaid browser modules are emitted with a `.js` extension
+- Fixed: spoiler text stays visible on dark cards
+- Fixed: centered top app bar labels stay on one line
+- Fixed: Bilibili player starts with sound when the reader presses play
+- Fixed: the Moments row is hidden in site stats when Moments is disabled
+- Fixed: adjacent linked sized images no longer produce stray blank lines
+- Fixed: project and device cards lay out before hydration
+- Fixed: search result titles drop the trailing period
+
+## 2.0.5 — 2026-11-29
+
+- Added: pinned posts, series post cards, and unlisted posts
+- Added: pagination for Friends and Anime pages
+- Added: Bangumi cover mode for Anime
+- Added: encrypted Moments
+- Added: expanded Markdown table previews
+- Added: plugin scripts and package-mode icon fixes
+- Fixed and hardened: CLI scaffolding validation, content mount-root file protection, YAML schema merging, font subsetting and byte budgets, tag normalization, permalink normalization and conflict detection, SEO/Sitemap/llms.txt filtering, i18n fallback, Umami statistics retries, runtime listener cleanup, and dialog lifecycles
+- Fixed and hardened: Markdown directive parsing, code trees, image grids, option-group labels, and include resumption
+- Improved accessibility (mobile drawer focus management, localized code-tree controls), style details, and dependency safety
+- Split CI validation entry points while keeping the `astro check` and `svelte-check` gates
+
+## 2.0.0 — 2026-11-02
+
+- Changed: requires Node.js 26.13.0
+- Changed: the default color scheme ships as static CSS
+- Changed: build and browser-regression CI run in parallel with path filtering
+- Added: captions for images that sit on their own line
+- Added: frontmatter overrides for the license card
+- Fixed: icon hot-update path and the Swup TOC container
+
+## 1.0.6 — 2026-10-21
+
+- Added: Waline comment provider
+- Added: optional monospace CJK font role
+- Fixed: code-block collapse arrow points at the action it performs
+- Fixed: the date picker reads the locale week start from `getWeekInfo()`
+- Fixed: inline code preserves author emphasis
+- Fixed: font roles use a single source and code typography was tightened
+- Fixed: icon migration, peer range checks, and cleared the svelte-check baseline
+- Fixed: banner `<picture>` sources detach on theme switch
+- Fixed: Twikoo's browser and system row no longer collides with reply forms
+
+## 1.0.3 — 2026-09-18
+
+- Added: content and configuration separation (separate content directory, remote content repository, external YAML config overlays, and content sync/export/clean CLIs)
+- Added: video embeds (Bilibili, YouTube, AcFun, ArtPlayer) and an audio reader
+- Added: article permalinks (dual routing and configurable formats)
+- Added: localized 404 page and Giscus comment provider
+- Added: unified pagination, custom page titles, and site-wide page switches
+- Added: custom i18n text overrides grouped by language
+- Added: theme-aware banner images and JSON Schema generation for config domains
+- Added: games showcase page, full M3 standard alignment, and accessibility regression tests
+- Fixed: subpath deployments and non-root base URLs, plus Swup history state
+- Fixed: Anime snapshots keep valid data, caching, and WebP compression
+- Fixed: music player loading state and shuffle mode
+- Fixed: timeline ordering, display-settings panel height, and mobile password-gate overflow
+- Fixed: code-tree fullscreen, field parameter cards, Mermaid contrast and syntax, and the context menu
+
+## 1.0.0 — 2026-09-01
+
+- Added: video embeds and an audio reader
+- Added: content separation with remote content repositories, YAML config overlays, content CLIs, and dual-repository CI
+- Added: article permalinks
+- Added: IDE-style fullscreen expansion for code trees
+- Added: field parameter card Markdown syntax
+- Added: unified link actions in the context menu
+- Added: theme version display in the footer
+- Fixed: publication ordering is timezone aware
+- Fixed: Umami loads on demand and statistics stay aligned
+- Fixed: post link copy works after Swup navigation
+- Fixed: image dimension reservations, album masonry, and Moments viewer layout
+- Fixed: package-mode canonical URLs, `astro:server` override registration, and Mermaid diagram contrast
+
+## 0.0.10 — 2026-08-29
+
+- Merged npm package mode (`shirones`) support: `init` CLI, package-mode config integration, and the packaging contract
+- Fixed package-mode starter config replacement, shadowing files, Tailwind scanning `node_modules` source, inlined article styles, and content-root resolution
+- Documented package mode and the release workflow
+
+## 0.0.2 – 0.0.9 — 2026-08-28
+
+- npm package-mode iterations: approve pnpm build scripts reliably, drop unreachable prebundle hints, and fix CLI/style/package-mode issues
+
+## 0.0.1 — 2023-09-26 (through 2026-08-28)
+
+Project creation and long-term evolution into a complete M3E blog theme:
+
+- Core layout, responsive design, light/dark themes, i18n, TS configuration, KaTeX math, categories and tags, table of contents, reading time, RSS/Sitemap/SEO, and Pagefind search
+- Svelte 5 and Swup page transitions, Expressive Code blocks, PhotoSwipe/Fancybox image viewing, code copy and collapse, spoilered text, admonitions, and GitHub repository cards
+- M3E component system and design tokens, atomic design layering, Tailwind 4, and Stylus
+- Data-driven sidebar with a widget registry, FAB, Banner (wallpaper/carousel/typewriter/motion), dynamic archive, and category/tag index pages
+- Pages: Friends, Moments, Anime, Compass, Albums (including protected albums), Skills, Projects, Devices, Timeline, and About
+- Markdown extensions: MDX, Mermaid, image grids and sized images, admonitions, tabs, steps, code trees, field cards, and more
+- On-demand optional features: Twikoo comments, music player (4 providers), Umami analytics, custom font subsetting, ambient textures, Atom feed, and custom footer
+- Performance work: SSR-first rendering, local icons, responsive images, and font/first-paint optimizations

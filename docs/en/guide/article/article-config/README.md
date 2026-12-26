@@ -68,7 +68,9 @@ The count cap is **6** (`normalizeDiscoveryCount` clamps to 0–6 and floors); t
 
 **Disabling one group**: set `related.enable: false` (keep random only) or `random.enable: false` (keep related only); turning both off removes the entire block.
 
-## Share Poster (share)
+## Article Sharing (share)
+
+Readers can copy the article link or open the share poster from the block below the article. On browsers that support system sharing, the share button also opens the device’s share menu.
 
 ```ts
 share: {

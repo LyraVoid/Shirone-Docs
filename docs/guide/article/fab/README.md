@@ -27,12 +27,13 @@ export const fabConfig = withUserConfig("fab", {
 | `align` | `"start"` / `"end"` | `"end"` | 水平位置：靠左 / 靠右 |
 | `size` | `"small"` / `"regular"` / `"large"` | `"regular"` | 按钮尺寸档位 |
 | `offset` | CSS 值 | 设计令牌 | 右下角边距，支持 CSS 变量或具体像素 |
-| `items` | `array` | 四个按钮 | 操作按钮清单 |
+| `items` | `array` | 五个按钮 | 操作按钮清单 |
 
 ## 按钮类型
 
 | type | 功能 | 默认行为 |
 | --- | --- | --- |
+| `reading` | 沉浸式阅读 | 仅文章页，默认全端可用 |
 | `top` | 平滑返回顶部 | 滚过横幅高度阈值后平滑浮现 |
 | `toc` | 悬浮文章目录面板 | 桌面端已有侧栏粘性 TOC，默认仅在 mobile/tablet 显示 |
 | `comment` | 直达评论区 | 评论系统关闭或文章关闭评论时**零 DOM 产物** |
@@ -48,6 +49,18 @@ export const fabConfig = withUserConfig("fab", {
   devices: ["mobile", "tablet"],       // 受控设备矩阵，省略 = 全设备
   pages: ["post"],                     // 页面范围过滤
 }
+```
+
+### 沉浸式阅读
+
+文章页点击书本按钮进入沉浸式布局，可通过底部工具栏打开已启用的目录。视口宽于 48rem 时可切换 48rem 或 64rem 版心。点击关闭或按 Esc 退出，若目录已打开，Esc 会先关闭目录。站内切换文章会保留模式和宽度，离开文章页或刷新后恢复常规布局。
+
+使用独立内容仓库时，在 `config/fab.yaml` 保持 `enable: true`，并在 `items` 中加入以下条目。自定义按钮清单时需要显式保留该条目。
+
+```yaml
+items:
+  - type: reading
+    enable: true
 ```
 
 ### 设备矩阵（devices）
@@ -68,6 +81,7 @@ export const fabConfig = withUserConfig("fab", {
 
 ```ts title="src/config/fabConfig.ts"
 items: [
+  { type: "reading", enable: true },
   { type: "top", enable: true, devices: ["mobile", "tablet", "desktop"] },
   { type: "toc", enable: true, devices: ["mobile", "tablet"], pages: ["post"],
     depth: 3, closeOnSelect: true },

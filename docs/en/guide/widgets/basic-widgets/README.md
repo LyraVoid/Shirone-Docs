@@ -49,9 +49,7 @@ Seven widgets aggregate data automatically and need no dedicated config file: Ca
 
 ## Calendar
 
-- **Data source**: post date aggregation (per-month publishing)
-- **Rendering**: month calendar view with publishing days highlighted; a Svelte hydration island (`client:visible`—activates when scrolled into view)
-- **Note**: pure display, zero configuration
+The monthly view highlights publication dates. Select a highlighted day to see its posts, or switch to the yearly overview to see monthly post counts as a heatmap. Select a year, then a month with posts to jump straight to its calendar. In the monthly view, select the month title to return to the current month.
 
 ```ts
 { type: "calendar", enable: true, slot: "top", column: "secondary" }

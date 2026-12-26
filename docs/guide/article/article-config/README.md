@@ -68,7 +68,9 @@ discovery: {
 
 **关闭某一项**：`related.enable: false`（只留随机文章）或 `random.enable: false`（只留相关文章）；全关则整个区块消失。
 
-## 分享海报（share）
+## 文章分享（share）
+
+读者可在文章底部直接复制链接或打开分享海报。支持系统分享的浏览器还会显示分享按钮，可打开设备的分享菜单。
 
 ```ts
 share: {

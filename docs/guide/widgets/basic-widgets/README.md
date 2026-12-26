@@ -49,9 +49,7 @@ permalink: /guide/widgets/basic-widgets/
 
 ## 日历（calendar）
 
-- **数据源**：文章日期聚合（按月统计发文）
-- **渲染**：月历视图，有文章的日期高亮；Svelte 水合岛（`client:visible`——滚动进入视口才激活）
-- **特点**：纯展示组件，无需任何配置
+月历会标出有文章发布的日期，点击高亮日期可查看当天的文章。切换到年度总览后，可以按年份查看各月发文数量的热力图，点击有发文的月份即可直达对应月历。在月历视图中，点击月份标题可返回当前月份。
 
 ```ts
 { type: "calendar", enable: true, slot: "top", column: "secondary" }

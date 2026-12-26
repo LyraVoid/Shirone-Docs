@@ -145,3 +145,7 @@ These two fields only define the **first initialization**. Once mounted, the per
 
   `defaultVolume` only applies at first initialization; a visitor's adjusted volume is held by the player runtime (persisted within the session).
 :::
+
+## Cover animation
+
+Set `musicConfig.coverEffect` (or `config/music.yaml` in a separate content repository) to `rotating-cookie` for the default rotating cookie shape or `swaying-square` for a gently swaying rounded square.

@@ -76,6 +76,10 @@ Symptom-categorized troubleshooting manual. General principle: **Check build log
   Debug order: DOM correctness → Stylesheet rule inclusion → Computed style override (cascade layer / typography specificity).
 :::
 
+### An image fails to load
+
+Some images, including article covers, show a fallback when loading fails. If it offers **Retry**, select it to reload the same image. If the failure persists, check the image URL or whether the source allows your site to load it.
+
 ## Deployment
 
 ::: collapse

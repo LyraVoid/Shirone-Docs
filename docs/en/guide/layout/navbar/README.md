@@ -90,6 +90,10 @@ export const navbarConfig = withUserConfig("navbar", {
 })
 ```
 
+## Category bar
+
+Select a category chip above the post list to open the archive filtered to that category. When the chips overflow, scroll over the bar with a mouse wheel or swipe horizontally to reveal more. The bar scrolls the current category into view.
+
 ## FAQ
 
 ::: collapse

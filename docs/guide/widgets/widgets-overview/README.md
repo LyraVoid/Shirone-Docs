@@ -16,7 +16,7 @@ permalink: /guide/widgets/widgets-overview/
 | `categories` | 分类列表 | 文章自动聚合（`getCategoryList()`） | `sticky` | 分类项列表，支持折叠 |
 | `tags` | 标签列表 | 文章自动聚合（`getTagList()`） | `sticky` | 标签 Chip 列表，支持折叠 |
 | `stats` | 站点统计 | 站点数据备忘化计算 | `top` | 总字数、文章数、运行天数等键值网格 |
-| `calendar` | 月度文章历 | 文章日期聚合 | `top` | 日历视图（Svelte 水合岛） |
+| `calendar` | 文章月历与年度热力图 | 文章日期聚合 | `top` | 日历视图（Svelte 水合岛） |
 | `toc` | 当前文章目录 | 当前页 Markdown 标题 | `sticky` | 平滑高亮阅读位置，内容区独立滚动 |
 
 ## 编排回顾

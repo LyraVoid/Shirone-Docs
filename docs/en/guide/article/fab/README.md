@@ -27,12 +27,13 @@ export const fabConfig = withUserConfig("fab", {
 | `align` | `"start"` / `"end"` | `"end"` | Horizontal position: left / right |
 | `size` | `"small"` / `"regular"` / `"large"` | `"regular"` | Button size tier |
 | `offset` | CSS values | Design tokens | Bottom-right margins; CSS variables or pixel values |
-| `items` | `array` | Four buttons | Button list |
+| `items` | `array` | Five buttons | Button list |
 
 ## Button Types
 
 | type | Action | Default behavior |
 | --- | --- | --- |
+| `reading` | Immersive reading | Available on posts on all devices by default |
 | `top` | Smooth scroll to top | Appears after scrolling past the banner height threshold |
 | `toc` | Floating table of contents panel | Desktop already has a sticky sidebar TOC, so it shows on mobile/tablet only by default |
 | `comment` | Jump to the comments area | **Zero DOM** when the comment system is off or the post disables comments |
@@ -48,6 +49,18 @@ Common properties per button entry:
   devices: ["mobile", "tablet"],       // device matrix; omitted = all devices
   pages: ["post"],                     // page range filter
 }
+```
+
+### Immersive reading
+
+Select the book button on a post to enter immersive reading. The bottom toolbar can open the table of contents if enabled. On viewports wider than 48rem, the toolbar switches between 48rem and 64rem content widths. Select Close or press Esc to exit. Esc closes the table of contents first when it is open. In-site navigation between posts keeps the reading mode and width. Leaving a post page or reloading restores the regular layout.
+
+For a separate content repository, keep `enable: true` in `config/fab.yaml` and add this entry to `items`. Include it explicitly when customizing the button list.
+
+```yaml
+items:
+  - type: reading
+    enable: true
 ```
 
 ### Device Matrix (devices)
@@ -68,6 +81,7 @@ Uses the same page identifiers as the sidebar (e.g. `["post"]` for post pages on
 
 ```ts title="src/config/fabConfig.ts"
 items: [
+  { type: "reading", enable: true },
   { type: "top", enable: true, devices: ["mobile", "tablet", "desktop"] },
   { type: "toc", enable: true, devices: ["mobile", "tablet"], pages: ["post"],
     depth: 3, closeOnSelect: true },

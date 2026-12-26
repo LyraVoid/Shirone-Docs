@@ -16,7 +16,7 @@ The sidebar consists of 8 widgets, orchestrated via the `components` array in `s
 | `categories` | Category list | Auto-aggregated from posts (`getCategoryList()`) | `sticky` | Category list, collapsible |
 | `tags` | Tag list | Auto-aggregated from posts (`getTagList()`) | `sticky` | Tag chip list, collapsible |
 | `stats` | Site stats | Memoized site computations | `top` | Total words, post count, running days, etc. |
-| `calendar` | Monthly post calendar | Post date aggregation | `top` | Calendar view (Svelte hydration island) |
+| `calendar` | Post calendar and yearly heatmap | Post date aggregation | `top` | Calendar view (Svelte hydration island) |
 | `toc` | Current post TOC | Current page's Markdown headings | `sticky` | Smooth position highlighting, independently scrollable |
 
 ## Orchestration Recap
