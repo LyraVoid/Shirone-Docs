@@ -3,18 +3,18 @@ title: Changelog
 permalink: /en/changelog/
 ---
 
-## Main branch updates after 2.0.6
+## 2.2.0 — 2026-12-27
 
-- Immersive reading keeps the reading layout when you navigate between posts in the site.
-- Article sharing adds direct link copying and native sharing where the browser supports it.
-- The post calendar adds a yearly heatmap and direct month navigation.
-- Display settings now use tabs and let readers adjust the background texture scale.
-- The music player adds cover animations and improves controls on narrow screens.
-- Post lists, archives, category navigation, and collection pages have updated layouts and filters.
-- Responsive images load more efficiently and can be retried after failure. The album lightbox opens at the selected photo.
-- Ordered and unordered list markers are visible inside Markdown containers.
+- Added: rebuilt display settings with Colors, Background, and Layout tabs, connected segmented controls, keyboard-stepped sliders with double-click reset, texture intensity and 0.5×–8× pattern size controls, as a desktop popover and mobile bottom sheet
+- Added: solid flat top app bar with tonal pill navigation and standard M3E menu geometry, hover-expanding desktop search, and a mobile drawer with collapsible groups and profile artwork
+- Added: shared loading, empty, retryable error, and result states for desktop and mobile search, with Escape focus return, outside-click dismissal, and Swup cleanup
+- Added: optional full music player with synchronized lyrics, queue controls, on-demand high-resolution artwork, local audio metadata and embedded cover extraction, six cover effects, and sidebar lyric synchronization
+- Added: immersive reading with continuous article navigation, refined article TOC and reading controls, direct link copying, and native article sharing
+- Improved: album, moment, compass, anime, archive, timeline, friend, skill, project, device, and game layouts; yearly post heatmap in the calendar; responsive cover blending; connected pagination segments; image loading with retryable fallbacks
+- Fixed: list markers inside Markdown containers, and removed deprecated DOM event and editing command usage
+- Tests: expanded browser, accessibility, offline-fallback, and unit test coverage
 
-Feature guides · [Immersive reading](/en/guide/article/fab/) · [Article sharing](/en/guide/article/article-config/) · [Post calendar](/en/guide/widgets/basic-widgets/) · [Display textures](/en/guide/layout/site-config/) · [Music cover animations](/en/guide/widgets/music/) · [Image troubleshooting](/en/guide/faq/troubleshooting/)
+[Full player and lyrics](/en/guide/widgets/music/) · [Mobile navigation and search](/en/guide/layout/navbar/) · [Immersive reading](/en/guide/article/fab/)
 
 ## 2.0.6 — 2026-12-22
 

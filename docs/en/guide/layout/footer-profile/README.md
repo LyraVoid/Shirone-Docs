@@ -60,6 +60,10 @@ export const profileConfig = withUserConfig("profile", {
 
 Social icons use [Iconify](https://iconify.design/) naming format (e.g. `fa6-brands:github`, `tabler:brand-twitter`, `ri:mastodon-line`).
 
+### Mobile drawer artwork
+
+Set `drawerIllustration` in `profileConfig.ts` or `config/profile.yaml`. The default is `assets/images/drawer.png`. Paths under `src/`, root-relative paths under `public/`, and HTTPS URLs are supported. Set `drawerIllustration: ""` to hide the artwork.
+
 ## Practical Examples
 
 **Footer with ICP Filing and Uptime Badge**

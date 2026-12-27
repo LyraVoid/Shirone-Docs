@@ -71,9 +71,11 @@ progressIndicator: {
 
 The progress indicator renders at the top of the viewport and updates continuously as the visitor scrolls through the content.
 
-### Background texture
+### Display settings
 
-The Texture tab in Display Settings lets readers change the pattern, opacity, and scale. The scale ranges from 0.5× to 8× and is saved in the browser. In `siteConfig.texture` (or `config/site.yaml`), `topography` uses organic contour lines and `geometric` uses parallel waves.
+The top-bar display button opens a popover on desktop and a bottom sheet on narrow screens. The Colors, Background, and Layout tabs show the controls enabled by `siteConfig.displaySettings`.
+
+In Background, readers can choose a texture and change its opacity or scale (0.5× to 8×). The browser saves the choice. In `siteConfig.texture` or `config/site.yaml`, `topography` uses contour lines and `geometric` uses parallel waves.
 
 ### favicon
 

@@ -146,6 +146,22 @@ defaultMode: "sequence",  // 初始播放模式
   `defaultVolume` 只作用于首次初始化；访客调整后的音量由播放器运行时持有（会话内保持）。
 :::
 
-## 封面动效
+## 完整播放器与歌词
 
-通过 `musicConfig.coverEffect`（独立内容仓库使用 `config/music.yaml`）选择封面动效。`rotating-cookie` 为默认的曲奇形旋转，`swaying-square` 为圆角方形轻摆。
+点侧栏播放器标题右侧的展开按钮即可打开完整播放器。桌面上是双栏，手机上是全屏，可以切换封面、歌词和播放队列。只想保留侧栏时，把 `fullPlayer` 设为 `false`。
+
+```yaml title="config/music.yaml"
+fullPlayer: true
+showLyrics: true
+parseMetadata: false
+```
+
+`showLyrics` 控制侧栏歌词入口，当前曲目有歌词来源时才显示。在线曲目用接口返回的歌词地址。本地曲目可在 `data/music.ts` 填 `lyrics`，也可以在音频旁放同名的 `.lrc`。译文填 `translation`，或在 `lyricsById` 里按曲目 ID 覆盖。带时间戳的歌词会跟随播放进度，点一句就能跳到对应位置。
+
+想直接用音频文件里的标题、歌手或封面，可开启 `parseMetadata`，然后把曲目登记为 `{ source: "/music/demo.mp3" }`。文件放在 `public/music/`。已有的手填字段会优先使用，外链音频仍需填写 `id`、`title` 和 `source`。
+
+## 封面
+
+`cover` 是侧栏用的普通图。想给完整播放器单独配一张大图，在曲目上填 `coverHD`。高清图等到打开完整播放器、显示当前封面时才加载，加载失败时继续用普通图。
+
+`coverEffect` 设置初始样式，可选 `rotating-cookie`（曲奇形旋转，默认）、`swaying-square`（圆角方形轻摆）、`circle`（正圆）、`rounded-square`（圆角方形）、`disc`（唱片）或 `slanted`（斜切圆角）。点侧栏封面可以轮流试一遍，刷新后回到配置值。桌面完整播放器的封面也能切换样式，手机全屏时点封面会打开歌词。

@@ -104,6 +104,10 @@ pnpm add @iconify-json/<icon-set-name>
 `profileConfig` 是全局唯一定义——侧栏 Profile 卡片、页脚、RSS 作者信息都从这里取值，改一处全站生效。侧栏中是否显示 Profile 卡由 `sidebarConfig` 的 `profile` widget 条目控制（见[侧栏布局](/guide/layout/sidebar/)）。
 :::
 
+### 手机导航抽屉插画
+
+导航抽屉底部默认使用 `assets/images/drawer.png`。换图时，在 `profileConfig.ts` 或独立内容仓的 `config/profile.yaml` 里填写 `drawerIllustration`。例如，图片放在 `public/images/drawer.webp` 时，填 `/images/drawer.webp`。也可以用相对于 `src/` 的路径或 HTTPS 地址。想收起这张图就填空字符串 `""`。
+
 ## 实战示例
 
 **完整的个人资料配置**

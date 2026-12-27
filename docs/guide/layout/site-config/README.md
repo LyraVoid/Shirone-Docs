@@ -71,9 +71,11 @@ progressIndicator: {
 
 进度条显示在页面顶部，随阅读位置推进。
 
-### 背景纹理
+### 显示设置
 
-读者可在显示设置的纹理标签页调整图案、浓度和大小。大小范围为 0.5× 至 8×，设置保存在当前浏览器。`siteConfig.texture`（独立内容仓库使用 `config/site.yaml`）中的 `topography` 对应有机等高线，`geometric` 对应平行波浪线。
+点顶栏的显示设置按钮，桌面端会弹出面板，手机上则从底部展开。面板里的「颜色」「背景」「布局」会按 `siteConfig.displaySettings` 的开关显示相应控件。
+
+想换纹理或调浓淡，打开「背景」即可。图案大小可在 0.5× 到 8× 之间调整，浏览器会记住读者的选择。站点默认样式在 `siteConfig.texture` 或 `config/site.yaml` 里设，`topography` 是等高线，`geometric` 是平行波浪线。
 
 ### favicon
 

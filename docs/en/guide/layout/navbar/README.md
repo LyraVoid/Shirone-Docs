@@ -90,6 +90,12 @@ export const navbarConfig = withUserConfig("navbar", {
 })
 ```
 
+## Mobile drawer and search
+
+The menu button opens the mobile navigation drawer. It uses the same `links` as the top bar and expands the group containing the current page. The avatar and artwork come from the [profile settings](/en/guide/layout/footer-profile/).
+
+On a phone, the search button opens a full-screen view. On desktop, search expands on hover and shows results below the top bar. Both views offer a retry button when search fails. Press Esc to close search.
+
 ## Category bar
 
 Select a category chip above the post list to open the archive filtered to that category. When the chips overflow, scroll over the bar with a mouse wheel or swipe horizontally to reveal more. The bar scrolls the current category into view.

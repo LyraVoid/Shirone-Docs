@@ -146,6 +146,22 @@ These two fields only define the **first initialization**. Once mounted, the per
   `defaultVolume` only applies at first initialization; a visitor's adjusted volume is held by the player runtime (persisted within the session).
 :::
 
-## Cover animation
+## Full player and lyrics
 
-Set `musicConfig.coverEffect` (or `config/music.yaml` in a separate content repository) to `rotating-cookie` for the default rotating cookie shape or `swaying-square` for a gently swaying rounded square.
+Select the expand button at the right of the sidebar player’s header. The full player opens in two columns on desktop and fills the screen on mobile, with artwork, lyrics, and a playback queue. Set `fullPlayer: false` to keep just the sidebar player.
+
+```yaml title="config/music.yaml"
+fullPlayer: true
+showLyrics: true
+parseMetadata: false
+```
+
+`showLyrics` shows the sidebar lyrics button when the current track has a lyric source. Online tracks use the URL returned by the provider. For local tracks, set `lyrics` in `data/music.ts` or place a same-name `.lrc` beside the audio file. Set `translation` independently, or override either field by track ID in `lyricsById`. Timed lyrics follow playback, and selecting a line seeks to its timestamp.
+
+Enable `parseMetadata` to read tags and embedded artwork from registered audio files under `public/`. A track may then be entered as `{ source: "/music/demo.mp3" }`. Explicit fields take precedence. Remote audio still needs `id`, `title`, and `source`.
+
+## Artwork
+
+Set `cover` for the regular artwork and `coverHD` for an optional larger image in the full player. The full player requests the large image when the current artwork is visible and keeps the regular cover if loading fails.
+
+Set `coverEffect` to `rotating-cookie` (default), `swaying-square`, `circle`, `rounded-square`, `disc`, or `slanted`. Select the sidebar artwork to cycle through the effects. The desktop full player supports the same action. On mobile, tapping artwork in the full player opens lyrics. Reloading restores the configured effect.

@@ -53,7 +53,9 @@ Common properties per button entry:
 
 ### Immersive reading
 
-Select the book button on a post to enter immersive reading. The bottom toolbar can open the table of contents if enabled. On viewports wider than 48rem, the toolbar switches between 48rem and 64rem content widths. Select Close or press Esc to exit. Esc closes the table of contents first when it is open. In-site navigation between posts keeps the reading mode and width. Leaving a post page or reloading restores the regular layout.
+Select the book button on a post to focus on the article. The bottom toolbar offers a table of contents if enabled and a width switch on screens wider than 48rem. The reader keeps the current paragraph in view when possible. When you follow a link to another post, the layout and width carry over.
+
+Press Esc to close the table of contents first, then press it again to exit reading mode. You can also use the close button. Leaving the article area or refreshing returns to the regular layout.
 
 For a separate content repository, keep `enable: true` in `config/fab.yaml` and add this entry to `items`. Include it explicitly when customizing the button list.
 
