@@ -77,6 +77,8 @@ progressIndicator: {
 
 想换纹理或调浓淡，打开「背景」即可。图案大小可在 0.5× 到 8× 之间调整，浏览器会记住读者的选择。站点默认样式在 `siteConfig.texture` 或 `config/site.yaml` 里设，`topography` 是等高线，`geometric` 是平行波浪线。
 
+想恢复默认值时，在显示设置里点重置，再在弹窗中确认。
+
 ### favicon
 
 ```ts

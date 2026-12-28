@@ -77,6 +77,8 @@ The top-bar display button opens a popover on desktop and a bottom sheet on narr
 
 In Background, readers can choose a texture and change its opacity or scale (0.5× to 8×). The browser saves the choice. In `siteConfig.texture` or `config/site.yaml`, `topography` uses contour lines and `geometric` uses parallel waves.
 
+To restore the defaults, select Reset in the display panel and confirm in the dialog.
+
 ### favicon
 
 ```ts

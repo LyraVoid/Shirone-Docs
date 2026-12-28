@@ -15,6 +15,22 @@ src/content/moments/
 └── 2026-08-08-late-night-coding.md
 ```
 
+## 接入 Memos
+
+平时用 Memos 写动态，可以把公开动态加到博客。在内容仓的 `config/moments.yaml` 里填下面几行。用源码仓部署时，改的是 `src/config/momentsConfig.ts`。
+
+```yaml
+provider: "mixed"
+memos:
+  apiUrl: "https://memo.example.com/api/memos"
+```
+
+Memos 26.x 用 `/api/memos`，0.30/0.31 用 `/api/v1/memos`。接口要能匿名读取，并允许博客域名跨域访问。博客走 HTTPS 时，接口也用 HTTPS。URL 里别放 token。页面只展示公开、正常状态的顶层动态，评论不会混进来。
+
+`mixed` 会先显示本地 Markdown，等 Memos 加载完成再合到同一条时间线里。请求失败时，本地动态还在，读者可以点重试。平时只想看 Memos，就选 `memos`。如果连失败时也不想回退到本地，在 `memos` 下填 `fallbackToLocal: false`。只写 Markdown 的话，保留默认的 `local` 就行。
+
+`pageSize` 默认每次请求 50 条，可设为 1–200。`filter` 可以把筛选条件交给 Memos。如果附件单独走一个域名，用 `assetBaseUrl` 指定地址，平时留空即可。
+
 ## Frontmatter 字段一览
 
 ```markdown title="src/content/moments/2026-08-12-riverside.md"

@@ -160,6 +160,18 @@ parseMetadata: false
 
 Enable `parseMetadata` to read tags and embedded artwork from registered audio files under `public/`. A track may then be entered as `{ source: "/music/demo.mp3" }`. Explicit fields take precedence. Remote audio still needs `id`, `title`, and `source`.
 
+### Local lyrics for remote audio
+
+If `source` points to an external audio URL, put the LRC in `public/music/lyrics/` and point the track to it by ID. The audio can stay at its current URL.
+
+```yaml title="config/music.yaml"
+lyricsById:
+  demo:
+    lyrics: "/music/lyrics/demo.lrc"
+```
+
+Use your actual track ID in place of `demo`. A matching file on your computer is only served after you put it under `public/`.
+
 ## Artwork
 
 Set `cover` for the regular artwork and `coverHD` for an optional larger image in the full player. The full player requests the large image when the current artwork is visible and keeps the regular cover if loading fails.

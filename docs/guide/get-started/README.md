@@ -44,7 +44,7 @@ Shirone 支持单仓与双仓两种运行模式。本文介绍如何准备环境
 
    在浏览器中打开 `http://localhost:4321`。
 
-   也可以不克隆仓库，使用 npm 包在空目录完成初始化：`npx shirones init`，详见 [npm 包](/guide/npm-package/)。
+如果想用 npm 包安装，先看 [npm 包指南](/guide/npm-package/)里的发布状态和初始化步骤。
 
 3. **修改站点信息**
 

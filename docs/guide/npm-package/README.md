@@ -4,16 +4,16 @@ createTime: 2026/09/05 12:00:00
 permalink: /guide/npm-package/
 ---
 
-Shirone 除了可以直接克隆源码运行，还以 ==`shirones`== npm 包的形式发布。npm 包模式无需克隆仓库、无需预装 Astro 脚手架，在任意空文件夹里执行一条命令即可初始化一个完整博客——路由、布局、组件、样式与 Markdown 管线全部由包提供。
+Shirone 除了可以直接克隆源码运行，还以 ==`@matsuzakayuki/shirone`== npm 包的形式发布。npm 包模式无需克隆仓库、无需预装 Astro 脚手架，在任意空文件夹里执行一条命令即可初始化一个完整博客——路由、布局、组件、样式与 Markdown 管线全部由包提供。
 
 ## 两种使用方式对比
 
 | | 源码模式 | npm 包模式 |
 | :--- | :--- | :--- |
-| 获取方式 | `git clone` 主题仓库 | `npx shirones init` |
-| 内容与配置目录 | `src/content/`、`src/config/` | `shirones/content/`、`shirones/config/` |
+| 获取方式 | `git clone` 主题仓库 | `npx @matsuzakayuki/shirone init` |
+| 内容与配置目录 | `src/content/`、`src/config/` | `shirone/content/`、`shirone/config/` |
 | 主题代码 | 随仓库检出，可直接修改 | 来自 `node_modules` 中的包 |
-| 主题升级 | `git pull` 合并 | 升级 `shirones` 依赖版本 |
+| 主题升级 | `git pull` 合并 | 升级 `@matsuzakayuki/shirone` 依赖版本 |
 | 覆盖组件 | `src/components/` | `src/components/`（一致） |
 
 ::: tip 适合谁
@@ -27,10 +27,13 @@ npm 包模式适合希望与主题代码完全解耦、把博客当作「普通�
 
 ## 快速开始
 
+> [!NOTE]
+> 2.2.1 起，源码改用包名 `@matsuzakayuki/shirone`。2026-12-28 查询 npm 公共注册表时，新包名还返回 404。发布前可以先[用源码运行](/guide/get-started/)。
+
 ```bash
 mkdir my-blog
 cd my-blog
-npx shirones init
+npx @matsuzakayuki/shirone init
 pnpm dev
 ```
 
@@ -42,10 +45,10 @@ pnpm dev
 
 ## `init` 做了什么
 
-首次在空文件夹中运行 `npx shirones init` 时，会依次完成：
+首次在空文件夹中运行 `npx @matsuzakayuki/shirone init` 时，会依次完成：
 
 1. 生成 `astro.config.mjs`，注册主题集成（若已有未注册主题的 Astro 配置，会被备份后替换）；
-2. 生成 `shirones/` 目录，包含类型化配置、示例文章与静态资源；
+2. 生成 `shirone/` 目录，包含类型化配置、示例文章与静态资源；
 3. 生成 `src/content.config.ts`，注册内容集合；
 4. 合并 `public/` 静态资源（favicon、横幅、演示图片等，==不覆盖已有文件=={.tip}）；
 5. 写入根文件（`.gitignore`、`.env.example`、`pagefind.yml` 等），同样不覆盖已有文件；
@@ -62,7 +65,7 @@ my-blog/
 │   ├── content.config.ts   # 一行：defineCollections()
 │   ├── components/         # 放同名文件即可覆盖主题组件
 │   └── layouts/            # 同理覆盖主题布局
-├── shirones/
+├── shirone/
 │   ├── config/             # 类型化站点配置
 │   │   └── data/           # 友链、项目、技能、时间线……
 │   └── content/            # 文章、瞬间、关于
@@ -72,9 +75,9 @@ my-blog/
 
 ## 配置站点
 
-`shirones/config/` 下的每个模块都会「遮蔽」主题同名默认配置，并保留完整的 TypeScript 类型：
+`shirone/config/` 下的每个模块都会「遮蔽」主题同名默认配置，并保留完整的 TypeScript 类型：
 
-```ts title="shirones/config/siteConfig.ts"
+```ts title="shirone/config/siteConfig.ts"
 import type { SiteConfig } from "@/types/config";
 
 export const siteConfig: SiteConfig = {
@@ -99,7 +102,9 @@ src/layouts/Layout.astro                   ← 替换主题的 Layout
 也可以在 `astro.config.mjs` 中显式声明覆盖关系：
 
 ```js title="astro.config.mjs"
-shirones({
+import shirone from "@matsuzakayuki/shirone"
+
+shirone({
   components: {
     "atoms/blog/PostCard": "./src/components/MyPostCard.astro",
   },
@@ -110,21 +115,21 @@ shirones({
 
 ## 撰写文章
 
-文章放在 `shirones/content/posts/` 中，支持 Markdown 与 MDX，直接新建文件即可（npm 包模式不提供源码模式的 `pnpm new-post` 脚手架命令）。Frontmatter 字段与源码模式完全一致。
+文章放在 `shirone/content/posts/` 中，支持 Markdown 与 MDX，直接新建文件即可（npm 包模式不提供源码模式的 `pnpm new-post` 脚手架命令）。Frontmatter 字段与源码模式完全一致。
 
 ## 更新与状态检测
 
-- 再次运行 `npx shirones init` 不会重新初始化，而是进入 ==状态检测与修复=={.tip} 模式：报告缺失或过时的文件并安全补齐，==绝不覆盖你的文件=={.tip}；
-- 追加 `--force` 可强制用模板文件覆盖；
-- `npx shirones info` 打印包的解析路径、内容目录与路由注入状态。
+- 已初始化的项目可以再次运行 `npx @matsuzakayuki/shirone init`，查看缺少或过时的文件。
+- 加 `--update` 可补齐缺少的模板文件，加 `--public` 可恢复示例静态资源。确实想用模板覆盖文件时再加 `--force`。
+- `npx @matsuzakayuki/shirone info` 打印包的解析路径、内容目录与路由注入状态。
 
 ## 关于 pnpm 的构建脚本批准
 
-pnpm 10+ 默认拒绝运行依赖的安装脚本，而主题需要 `sharp`（图片优化）与 `esbuild`（加载 TypeScript 配置）两个。`init` 会把批准项写入 `pnpm-workspace.yaml` 后再安装，因此正常流程不会遇到 `ERR_PNPM_IGNORED_BUILDS`；只有当你在运行 `init` 之前手动 `pnpm add shirones` 时才会看到该报错，此时执行一次 `npx shirones init` 再 `pnpm install` 即可。
+pnpm 10+ 默认拒绝运行依赖的安装脚本，而主题需要 `sharp`（图片优化）与 `esbuild`（加载 TypeScript 配置）两个。`init` 会把批准项写入 `pnpm-workspace.yaml` 后再安装，因此正常流程不会遇到 `ERR_PNPM_IGNORED_BUILDS`；只有当你在运行 `init` 之前手动 `pnpm add @matsuzakayuki/shirone` 时才会看到该报错，此时执行一次 `npx @matsuzakayuki/shirone init` 再 `pnpm install` 即可。
 
 ## 部署
 
-npm 包模式与源码模式的部署方式完全一致：在 `shirones/config/siteConfig.ts` 中设置 `site` 与 `base`，然后运行：
+npm 包模式与源码模式的部署方式完全一致：在 `shirone/config/siteConfig.ts` 中设置 `site` 与 `base`，然后运行：
 
 ```bash
 pnpm install --frozen-lockfile

@@ -100,7 +100,7 @@ Production builds extract only glyphs actually present in content, generating a 
 subsetting: {
   enable: true,          // Automated subsetting switch
   includeContent: true,  // Scans all articles under src/content/
-  includeI18n: true,     // Scans all 10 language dictionaries
+  includeI18n: true,     // Includes the active language dictionary and English fallback
   includeConfig: true,   // Scans site configuration and navbar titles
   includeCommon: true,   // Includes common punctuation and ASCII glyphs
   allowRemoteText: true, // Fetches remote Meting music playlist titles for glyph extraction

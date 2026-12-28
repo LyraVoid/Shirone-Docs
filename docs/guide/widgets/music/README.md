@@ -160,6 +160,18 @@ parseMetadata: false
 
 想直接用音频文件里的标题、歌手或封面，可开启 `parseMetadata`，然后把曲目登记为 `{ source: "/music/demo.mp3" }`。文件放在 `public/music/`。已有的手填字段会优先使用，外链音频仍需填写 `id`、`title` 和 `source`。
 
+### 外链音频配本站歌词
+
+音频放在外链也能用本站的歌词。把 LRC 放进 `public/music/lyrics/`，再在 `config/music.yaml` 按曲目 ID 指定路径。音频地址照旧。
+
+```yaml title="config/music.yaml"
+lyricsById:
+  demo:
+    lyrics: "/music/lyrics/demo.lrc"
+```
+
+把 `demo` 换成实际的曲目 ID。歌词文件会随站点部署，配置里的路径从 `public/` 下一级写起。
+
 ## 封面
 
 `cover` 是侧栏用的普通图。想给完整播放器单独配一张大图，在曲目上填 `coverHD`。高清图等到打开完整播放器、显示当前封面时才加载，加载失败时继续用普通图。

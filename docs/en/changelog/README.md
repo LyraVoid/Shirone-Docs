@@ -3,6 +3,31 @@ title: Changelog
 permalink: /en/changelog/
 ---
 
+## 2.2.2 — 2026-12-28
+
+- Added: optional Memos public source for the Moments page with `provider` modes `local` (default, zero extra cost), `memos`, and `mixed`, automatic support for Memos 26.x and 0.30/0.31 API and attachment routes, local fallback and retry handling, and `config/moments.yaml` overlay support (#240)
+- Added: confirmation dialog before resetting display settings to defaults, with updated localized copy
+- Improved: unified `Menu` keyboard navigation and Escape focus restoration, aligning top-bar navigation groups and the theme switch menu with menu/disclosure semantics
+- Improved: shared modal focus trapping with reference-counted scroll locking so stacked overlays no longer release each other's locks; switched page scrolling to overlay scrollbars to reduce layout offset
+- Improved: unified empty and no-results states across collection organisms and static index pages on the shared `EmptyState` component for consistent spacing, typography, and icon sizing
+- Fixed: visibility filtering and in-series neighbor calculation in adjacent post navigation
+- Fixed: Meting lyric parsing to handle common platform lyric formats, with new lyric parser tests
+- Fixed: reveal action parameters on remaining collection cards, and first-frame input focus in the mobile search dialog under reduced motion
+- Tests and docs: added Memos unit tests and fixture-mocked enabled-mode Playwright specs wired into CI, updated the pipeline pin assertion and texture reset test, and refreshed remote-data, config-overlay, and Node-test docs plus related AI skills
+
+[Memos setup](/en/guide/pages/moments/)
+
+## 2.2.1 — 2026-12-27
+
+- Improved: renamed the npm package to `@matsuzakayuki/shirone`, updating docs, import examples, footer links, and the release validation pipeline
+- Improved: aligned content page details, shared content atoms, and list toolbars with M3E conventions, expanding coarse-pointer touch targets to 48px
+- Fixed: archive SSR state and pagination semantics, full music player dialog style loading, and desktop search panel right alignment
+- Added: pointer-following glow feedback on article covers
+- Performance: switched the site icon to a 192px WebP and subset fonts to only the active locale dictionary
+- Tests and docs: verified disabled-feature build artifacts and pruned provider chunks, documented and tested local lyrics for remote audio, and corrected atom manifest landed flags
+
+[npm package guide](/en/guide/npm-package/)
+
 ## 2.2.0 — 2026-12-27
 
 - Added: rebuilt display settings with Colors, Background, and Layout tabs, connected segmented controls, keyboard-stepped sliders with double-click reset, texture intensity and 0.5×–8× pattern size controls, as a desktop popover and mobile bottom sheet

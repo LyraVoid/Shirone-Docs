@@ -44,7 +44,7 @@ Start with the single repo. You can split later with `pnpm content:eject`, which
 
    Open `http://localhost:4321` in your browser.
 
-   You can also initialize an empty directory with the npm package: `npx shirones init`. See [npm package](/en/guide/npm-package/).
+   See the [npm package guide](/en/guide/npm-package/) for the separate package installation workflow.
 
 3. **Set site details**
 

@@ -15,6 +15,22 @@ src/content/moments/
 └── 2026-08-08-late-night-coding.md
 ```
 
+## Use Memos for Moments
+
+Put this in `config/moments.yaml` in your content repository. In source mode, set the same fields in `src/config/momentsConfig.ts`.
+
+```yaml
+provider: "mixed"
+memos:
+  apiUrl: "https://memo.example.com/api/memos"
+```
+
+Use `/api/memos` for Memos 26.x or `/api/v1/memos` for 0.30/0.31. The endpoint must allow anonymous reads and cross-origin requests from your blog. Use HTTPS if your blog uses HTTPS, and keep credentials out of the URL. Shirone shows public, normal, top-level memos.
+
+With `mixed`, local posts appear first and Memos entries join the timeline when the request completes. If it fails, the local posts stay visible and readers can retry. Use `memos` to show only Memos when the request works. Set `fallbackToLocal: false` inside `memos` to disable the fallback in that mode. Omit the settings or use `local` to keep the Markdown-only timeline.
+
+Set `pageSize` (default 50, range 1–200) to control the number of entries per request. Set `filter` if you need to narrow the results on the Memos side. The attachment base URL comes from `apiUrl` by default. Set `assetBaseUrl` if you serve attachments from a different address.
+
 ## Frontmatter Field Reference
 
 ```markdown title="src/content/moments/2026-08-12-riverside.md"

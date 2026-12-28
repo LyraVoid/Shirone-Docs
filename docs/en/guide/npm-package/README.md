@@ -4,16 +4,16 @@ createTime: 2026/09/05 12:00:00
 permalink: /en/guide/npm-package/
 ---
 
-Besides cloning the source and running it directly, Shirone is also published as the ==`shirones`== npm package. npm package mode needs no clone and no Astro starter — one command in any empty folder initializes a complete blog, with routes, layouts, components, styles and the Markdown pipeline all provided by the package.
+Besides cloning the source and running it directly, Shirone is also published as the ==`@matsuzakayuki/shirone`== npm package. npm package mode needs no clone and no Astro starter — one command in any empty folder initializes a complete blog, with routes, layouts, components, styles and the Markdown pipeline all provided by the package.
 
 ## Two Ways to Use It
 
 | | Source mode | npm package mode |
 | :--- | :--- | :--- |
-| Get it | `git clone` the theme repo | `npx shirones init` |
-| Content & config | `src/content/`, `src/config/` | `shirones/content/`, `shirones/config/` |
+| Get it | `git clone` the theme repo | `npx @matsuzakayuki/shirone init` |
+| Content & config | `src/content/`, `src/config/` | `shirone/content/`, `shirone/config/` |
 | Theme code | Checked out with the repo, directly editable | Comes from the package in `node_modules` |
-| Theme upgrades | `git pull` and merge | Bump the `shirones` dependency version |
+| Theme upgrades | `git pull` and merge | Bump the `@matsuzakayuki/shirone` dependency version |
 | Overriding components | `src/components/` | `src/components/` (same) |
 
 ::: tip Who is it for?
@@ -27,10 +27,13 @@ npm package mode suits users who want to stay fully decoupled from the theme cod
 
 ## Quick Start
 
+> [!NOTE]
+> The source tree switched to `@matsuzakayuki/shirone` in 2.2.1. The public npm registry returned 404 for that name when checked on 2026-12-28. Until the package is published, you can [run the theme from source](/en/guide/get-started/).
+
 ```bash
 mkdir my-blog
 cd my-blog
-npx shirones init
+npx @matsuzakayuki/shirone init
 pnpm dev
 ```
 
@@ -42,10 +45,10 @@ Once the server starts, open `http://localhost:4321` in your browser.
 
 ## What `init` does
 
-On the first run in an empty folder, `npx shirones init`:
+On the first run in an empty folder, `npx @matsuzakayuki/shirone init`:
 
 1. Creates `astro.config.mjs` and registers the theme integration (an existing config that does not register the theme is backed up and replaced);
-2. Creates the `shirones/` directory with the typed configuration, example content and static assets;
+2. Creates the `shirone/` directory with the typed configuration, example content and static assets;
 3. Creates `src/content.config.ts` to register the content collections;
 4. Merges static assets into `public/` (favicons, banners, demo images, …; ==existing files are never overwritten=={.tip});
 5. Writes root files (`.gitignore`, `.env.example`, `pagefind.yml`, …), again without overwriting anything;
@@ -62,7 +65,7 @@ my-blog/
 │   ├── content.config.ts   # one line: defineCollections()
 │   ├── components/         # drop a file here to override a theme component
 │   └── layouts/            # …same for layouts
-├── shirones/
+├── shirone/
 │   ├── config/             # typed site configuration
 │   │   └── data/           # friends, projects, skills, timeline, …
 │   └── content/            # posts, moments, about
@@ -72,9 +75,9 @@ my-blog/
 
 ## Configuring Your Site
 
-Every module under `shirones/config/` shadows the theme's default of the same name and keeps full TypeScript types:
+Every module under `shirone/config/` shadows the theme's default of the same name and keeps full TypeScript types:
 
-```ts title="shirones/config/siteConfig.ts"
+```ts title="shirone/config/siteConfig.ts"
 import type { SiteConfig } from "@/types/config";
 
 export const siteConfig: SiteConfig = {
@@ -99,7 +102,9 @@ src/layouts/Layout.astro                   ← replaces the theme's Layout
 Or wire it explicitly in `astro.config.mjs`:
 
 ```js title="astro.config.mjs"
-shirones({
+import shirone from "@matsuzakayuki/shirone"
+
+shirone({
   components: {
     "atoms/blog/PostCard": "./src/components/MyPostCard.astro",
   },
@@ -110,21 +115,21 @@ See `manifest.json` inside the package for the full list of overridable componen
 
 ## Writing Posts
 
-Posts live in `shirones/content/posts/` and support both Markdown and MDX — just create a file (npm package mode does not provide the `pnpm new-post` scaffold command from source mode). The frontmatter fields are identical to source mode.
+Posts live in `shirone/content/posts/` and support both Markdown and MDX — just create a file (npm package mode does not provide the `pnpm new-post` scaffold command from source mode). The frontmatter fields are identical to source mode.
 
 ## Updating and Drift Checking
 
-- Running `npx shirones init` again does not re-initialize; it enters ==drift check and repair=={.tip} mode, reporting missing or stale files and safely restoring them — ==your files are never overwritten=={.tip};
-- Add `--force` to overwrite with the template files;
-- `npx shirones info` prints the package's resolved paths, content directory and route injection status.
+- Run `npx @matsuzakayuki/shirone init` again to check the existing project for missing or outdated files.
+- Add `--update` to restore missing scaffold files or `--public` to restore the example assets. Use `--force` only if you mean to replace files with the template.
+- `npx @matsuzakayuki/shirone info` prints the package's resolved paths, content directory and route injection status.
 
 ## About pnpm's Build-Script Approval
 
-pnpm 10+ refuses to run a dependency's install script until you approve it, and the theme needs two: `sharp` (image optimisation) and `esbuild` (loading your TypeScript config). `init` writes the approval into `pnpm-workspace.yaml` before installing, so the normal flow never hits `ERR_PNPM_IGNORED_BUILDS`. You only see it if you run `pnpm add shirones` yourself before `init` — in that case run `npx shirones init` once and then `pnpm install`.
+pnpm 10+ refuses to run a dependency's install script until you approve it, and the theme needs two: `sharp` (image optimisation) and `esbuild` (loading your TypeScript config). `init` writes the approval into `pnpm-workspace.yaml` before installing, so the normal flow never hits `ERR_PNPM_IGNORED_BUILDS`. You only see it if you run `pnpm add @matsuzakayuki/shirone` yourself before `init` — in that case run `npx @matsuzakayuki/shirone init` once and then `pnpm install`.
 
 ## Deployment
 
-npm package mode deploys exactly like source mode: set `site` and `base` in `shirones/config/siteConfig.ts`, then run:
+npm package mode deploys exactly like source mode: set `site` and `base` in `shirone/config/siteConfig.ts`, then run:
 
 ```bash
 pnpm install --frozen-lockfile
