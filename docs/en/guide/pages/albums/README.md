@@ -104,8 +104,9 @@ Add a `password` field to `info.json` to create a private album. Visitors must e
 | --- | --- | --- | --- |
 | `layout` | `string` | `"masonry"` | Layout: `"masonry"` or `"grid"` (equal-height grid) |
 | `columns` | `number` | `3` | Desktop column count, `1`–`6` |
-| `hidden` | `boolean` | `false` | `true` hides the album from the overview but keeps direct links working |
+| `hidden` | `boolean` | `false` | `true` hides the album from the overview but keeps direct links working (omits `hreflang` in multilingual mode) |
 | `cover` | `string` | — | Custom cover image path; falls back to `cover.webp` or the first photo |
+| `i18n` | `object` | — | When [multilingual static sites](/en/guide/layout/i18n/) are enabled, overrides `title`, `description`, `location`, `tags`, and `passwordHint`; external photos also accept `alt` and `title` |
 
 ## Next steps
 

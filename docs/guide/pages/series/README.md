@@ -28,6 +28,8 @@ content/ (或代码仓 src/content/)
     └── regular-post.md      # 普通文章：不写 series 即可
 ```
 
+启用[多语言与国际化](/guide/layout/i18n/)后，可在 `src/content/series/<locale>/<slug>.md` 提供系列译文以覆盖标题、状态与导读正文（缺译时回退默认语言元数据）；某语言的系列页仅在该语言存在已列出成员文章时生成。
+
 ---
 
 ## 两步创建你的第一个系列

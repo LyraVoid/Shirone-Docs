@@ -3,6 +3,18 @@ title: Changelog
 permalink: /en/changelog/
 ---
 
+## 2.3.0 — 2027-01-02
+
+- Added: optional site-wide static localization (`siteConfig.localization`, disabled by default with zero extra burden), supporting per-language URL prefixes, post `translationKey` and locale directories, `i18n` overrides for `spec/`, `moments/`, `series/`, albums, configs, and data entries, plus isolated Pagefind search indexes, RSS/Atom feeds, `llms.txt`, and localized 404 redirection.
+- Added: Simplified Chinese and Japanese translations of the sample posts.
+- Improved: switching languages without a full reload preserves scroll position and updates the top bar, mobile drawer, sidebar, banner copy, and footer/navigation localization (added `allRightsReserved` and `sitemap` keys and completed Japanese translations).
+- Improved: disabling localization still reads content from default-language directories, and build checks verify that the language-switching runtime is excluded.
+- Fixed: entry animations play once per reload, and new content remains visible after Swup navigation.
+- Fixed: integrated `remark-cjk-friendly` and `remark-cjk-friendly-gfm-strikethrough` (`parseOnly`) so Markdown emphasis and strikethrough parse cleanly next to CJK punctuation (#246).
+- Fixed: updated `robots.txt` to `Allow: /` (stop blocking `/_astro/`), and trimmed pagination plus `/rss/` and `/atom/` guide pages from the sitemap.
+
+[Internationalization & Multilingual](/en/guide/layout/i18n/)
+
 ## 2.2.2 — 2026-12-28
 
 - Added: optional Memos public source for the Moments page with `provider` modes `local` (default, zero extra cost), `memos`, and `mixed`, automatic support for Memos 26.x and 0.30/0.31 API and attachment routes, local fallback and retry handling, and `config/moments.yaml` overlay support (#240)

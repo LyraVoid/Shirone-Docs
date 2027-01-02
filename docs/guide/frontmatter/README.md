@@ -41,7 +41,8 @@ draft: false
 | `hidden` | `boolean` | 否 | `true` 为未列出文章：不出现在任何列表、归档、RSS、站点地图与站内搜索中，但可通过直链访问 |
 | `updated` | `date` | 否 | 更新时间，触发文章页「最后更新」提示 |
 | `pinned` | `boolean` | 否 | `true` 时在列表置顶 |
-| `lang` | `string` | 否 | 声明文章语言（如 `en`、`zh_CN`） |
+| `lang` | `string` | 否 | 声明文章语言（如 `en`、`zh_CN`）；放在语言目录（如 `posts/zh/`）时目录优先于此字段 |
+| `translationKey` | `string` | 否 | 显式译文组标识：同值的不同语言文章互为译文，允许各语言使用不同 slug/`alias`/`permalink`（详见[多语言与国际化](/guide/layout/i18n/)） |
 | `comment` | `boolean` | 否 | 单篇关闭评论（需评论系统已启用） |
 | `encrypted` | `boolean` | 否 | 标记为加密文章 |
 | `password` | `string` | 否 | 加密密码，设置后隐式启用加密 |
@@ -72,7 +73,8 @@ draft: false
 | `hidden: true` | 未列出：开发与生产列表均不显示，直链可访问，自动添加 `noindex` 并从站点地图与搜索索引剔除 |
 | `pinned: true` | 置顶：排在文章列表最前 |
 | `updated` | 填写后文章页显示「最后更新于」提示 |
-| `lang` | 声明文章语言，不影响界面语言 |
+| `lang` | 声明文章语言，不影响界面语言；与所在语言目录冲突或为未支持代码时构建报错 |
+| `translationKey` | 显式关联多语言译文组；省略时仅语言目录内相对源路径相同的文章自动关联 |
 | `comment: false` | 单篇关闭评论 |
 
 ### 路由与固定链接

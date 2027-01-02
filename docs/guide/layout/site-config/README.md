@@ -16,6 +16,7 @@ export const siteConfig = withUserConfig("site", {
   subtitle: "A Material 3 anime blog",
   topAppBar: { contentAlign: "center" },
   lang: "en",
+  // localization: { enable: true, locales: { en: "/", zh_CN: "/zh/", ja: "/ja/" }, prefixDefaultLocale: false },
   timeZone: "Asia/Shanghai",
   toc: { enable: true, depth: 2 },
   progressIndicator: { style: "dual" },
@@ -31,6 +32,8 @@ export const siteConfig = withUserConfig("site", {
 | `subtitle` | `string` | — | 站点副标题 |
 | `topAppBar.contentAlign` | `left` / `center` | `center` | 电脑端顶栏标题与导航的对齐方式 |
 | `lang` | `string` | `en` | 界面语言代码，如 `zh_CN`、`ja`（内置 10 种语言） |
+| `localization` | `object` | 关闭 | 可选静态多语言站点配置（`enable` / `locales` / `prefixDefaultLocale`），详见[多语言与国际化](/guide/layout/i18n/) |
+| `i18n` | `object` | — | 启用多语言时覆盖 `title`、`subtitle`、`homeTextTitle`、`homeTextSubtitle` |
 | `timeZone` | `string` | `Asia/Shanghai` | IANA 时区，决定文章与瞬间的精确时间戳 |
 | `toc` | `object` | 启用、深度 2 | 文章右侧目录 |
 | `progressIndicator.style` | `dual` / `single` | `dual` | 顶部阅读进度条样式 |
@@ -46,7 +49,7 @@ export const siteConfig = withUserConfig("site", {
 
 ### 语言与时区
 
-`lang` 控制界面文案语言（导航、按钮、提示语等），与文章内容的语言无关。可选值见 `src/i18n/languages/` 目录，内置简中、繁中、英语、日语等 10 种。
+`lang` 控制界面文案语言（导航、按钮、提示语等），与文章内容的语言无关。可选值见 `src/i18n/languages/` 目录，内置简中、繁中、英语、日语等 10 种。如需为同一站点同时生成多语言路由（如 `/`、`/zh/`、`/ja/`）并按语言覆盖 `title`/`subtitle`/横幅文案，请配置 `localization` 与 `i18n`，详见[多语言与国际化](/guide/layout/i18n/)。
 
 `timeZone` 采用 IANA 格式（如 `Asia/Shanghai`、`America/New_York`），独立于 `lang`——即界面用英语、时间戳仍可按上海时区展示。
 

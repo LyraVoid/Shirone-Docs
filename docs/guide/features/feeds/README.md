@@ -48,12 +48,12 @@ Astro Sitemap 集成会根据构建出的站点页面生成 `sitemap-index.xml`�
 
 ```text
 User-agent: *
-Disallow: /_astro/
+Allow: /
 
 Sitemap: https://example.com/sitemap-index.xml
 ```
 
-它只禁止抓取构建资源目录，并声明 Sitemap 地址，不会阻止公开文章被索引。若站点部署在子路径或使用自定义域名，必须确保 `siteConfig.site` 与 `base` 设置正确，否则生成的绝对链接可能指向错误地址。
+它不再屏蔽 `/_astro/` 静态资源目录，并声明 Sitemap 地址（自动遵循 `siteConfig.site` 与 `base`）。同时 `src/config/sitemapFilter.ts` 会自动从 Sitemap 中剔除已关闭页面、`/rss/` 与 `/atom/` 引导页以及首页分页路径（如 `/2/`、`/zh/2/`）。启用[多语言与国际化](/guide/layout/i18n/)时，每种语言都会独立输出各自的 `rss.xml`、`atom.xml`、`llms.txt` 与 `llms-full.txt`。
 
 ---
 

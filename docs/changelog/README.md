@@ -3,6 +3,18 @@ title: 更新日志
 permalink: /changelog/
 ---
 
+## 2.3.0 — 2027-01-02
+
+- 新增：可选的全站静态多语言支持（`siteConfig.localization`，默认关闭且关闭时保持零额外负担）。支持为不同语言分配 URL 前缀（全站 `[locale]` 路由）、文章 `translationKey` 与语言目录、`spec/` / `moments/` / `series/` / 相册与配置数据的 `i18n` 覆盖，以及按语言隔离的 Pagefind 搜索索引、RSS/Atom、`llms.txt` 与本地化 404 跳转。
+- 新增：示例文章补齐简体中文和日语译文。
+- 改进：站内切换语言无需整页刷新，保留滚动位置并同步顶栏、移动导航抽屉、侧栏、横幅文案及页脚/导航本地化（新增 `allRightsReserved` 与 `sitemap` 词条，补齐日语翻译）。
+- 改进：关闭多语言后仍可读取默认语言目录，不必搬动已有内容；构建检查确认不会输出多语言切换运行时代码。
+- 修复：页面刷新时入场动画只播放一次，Swup 站内切页后新内容正常显示。
+- 修复：集成 `remark-cjk-friendly` 与 `remark-cjk-friendly-gfm-strikethrough`（`parseOnly`），修正中文标点旁的 Markdown 强调和删除线解析（#246）。
+- 修复：`robots.txt` 改为 `Allow: /`（不再屏蔽 `/_astro/`），Sitemap 过滤首页分页与 `/rss/`、`/atom/` 引导页。
+
+[多语言与国际化](/guide/layout/i18n/)
+
 ## 2.2.2 — 2026-12-28
 
 - 动态页可以接 Memos。可以只显示 Memos，也可以和本地动态一起展示。接口出错时可以重试，或退回本地动态。

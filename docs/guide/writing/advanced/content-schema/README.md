@@ -17,6 +17,7 @@ const posts = defineCollection({
     published: z.coerce.date(),
     series: z.string().optional().default(""),
     seriesOrder: z.number().int().optional(),
+    translationKey: z.string().optional().default("").transform((value) => value.trim()),
     draft: z.boolean().default(false),
   }),
 });

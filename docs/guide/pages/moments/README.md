@@ -15,6 +15,8 @@ src/content/moments/
 └── 2026-08-08-late-night-coding.md
 ```
 
+启用[多语言与国际化](/guide/layout/i18n/)后，可在 `src/content/moments/<locale>/`（如 `zh/`、`ja/`）放置同名译文文件。各语言时间线仅收录对应语言的动态，缺译条目不会回退展示默认语言正文。
+
 ## 接入 Memos
 
 平时用 Memos 写动态，可以把公开动态加到博客。在内容仓的 `config/moments.yaml` 里填下面几行。用源码仓部署时，改的是 `src/config/momentsConfig.ts`。

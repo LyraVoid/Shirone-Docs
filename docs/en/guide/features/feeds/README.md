@@ -48,12 +48,12 @@ The Astro Sitemap integration generates `sitemap-index.xml` from pages emitted b
 
 ```text
 User-agent: *
-Disallow: /_astro/
+Allow: /
 
 Sitemap: https://example.com/sitemap-index.xml
 ```
 
-This only disallows crawling the compiled asset directory and declares the Sitemap URL; it does not block public posts. Ensure `siteConfig.site` and `base` are correct for custom domains and subpath deployments so absolute URLs point to the right location.
+It no longer blocks `/_astro/` assets and declares the Sitemap URL (respecting `siteConfig.site` and `base`). `src/config/sitemapFilter.ts` also trims disabled pages, `/rss/` and `/atom/` guide pages, and homepage pagination routes (such as `/2/` or `/zh/2/`). When [multilingual static sites](/en/guide/layout/i18n/) are enabled, each locale emits its own `rss.xml`, `atom.xml`, `llms.txt`, and `llms-full.txt`.
 
 ---
 

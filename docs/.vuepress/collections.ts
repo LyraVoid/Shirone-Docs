@@ -77,7 +77,7 @@ const zhGuideDoc = defineCollection({
         { text: '侧栏布局', link: 'sidebar/', icon: 'ri:sidebar-unfold-line' },
         { text: '页脚与博主资料', link: 'footer-profile/', icon: 'ri:user-smile-line' },
         { text: '自定义字体', link: 'font/', icon: 'ri:font-size-2' },
-        { text: '国际化与语言包', link: 'i18n/', icon: 'ri:translate-2' },
+        { text: '多语言与国际化', link: 'i18n/', icon: 'ri:translate-2' },
       ],
     },
     {
@@ -381,7 +381,7 @@ const enGuideDoc = defineCollection({
         { text: 'Sidebar Layout', link: 'sidebar/', icon: 'ri:sidebar-unfold-line' },
         { text: 'Footer & Profile', link: 'footer-profile/', icon: 'ri:user-smile-line' },
         { text: 'Custom Fonts', link: 'font/', icon: 'ri:font-size-2' },
-        { text: 'Internationalization', link: 'i18n/', icon: 'ri:translate-2' },
+        { text: 'i18n & Multilingual', link: 'i18n/', icon: 'ri:translate-2' },
       ],
     },
     {

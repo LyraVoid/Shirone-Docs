@@ -41,7 +41,8 @@ Content begins here.
 | `hidden` | `boolean` | No | `true` marks as unlisted: excluded from all listings, archives, RSS, sitemap, and search, while remaining accessible via direct URL |
 | `updated` | `date` | No | Last updated date, triggers the "Last updated" banner |
 | `pinned` | `boolean` | No | `true` pins the post to the top of listings |
-| `lang` | `string` | No | Declares post language code (e.g. `en`, `zh_CN`) |
+| `lang` | `string` | No | Declares post language code (e.g. `en`, `zh_CN`); locale directories (such as `posts/zh/`) take precedence |
+| `translationKey` | `string` | No | Explicit translation group key linking translations with different slugs, aliases, or permalinks (see [Internationalization & Multilingual](/en/guide/layout/i18n/)) |
 | `comment` | `boolean` | No | Disable comments for this single post |
 | `encrypted` | `boolean` | No | Flag indicating encrypted status |
 | `password` | `string` | No | Encryption password (implicitly enables encryption) |
@@ -72,7 +73,8 @@ Content begins here.
 | `hidden: true` | Unlisted state: excluded from dev and production listings, accessible via direct URL, emits `noindex` and excluded from sitemap and search index |
 | `pinned: true` | Pinned: displayed at the top of the post archive |
 | `updated` | Displays "Last updated at" banner on the article page |
-| `lang` | Explicitly specifies post language |
+| `lang` | Explicitly specifies post language; conflicts with locale directory or unsupported codes fail the build |
+| `translationKey` | Explicitly links multilingual translations; omitted keys auto-link only posts sharing the same relative path inside locale directories |
 | `comment: false` | Disables comment box for this specific post |
 
 ### Routing & Permalinks

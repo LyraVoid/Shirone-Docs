@@ -12,6 +12,8 @@ The About page (`/about/`) is a full-length self-introduction—its content is a
 src/content/spec/about.md
 ```
 
+When [multilingual static sites](/en/guide/layout/i18n/) are enabled, place translations at `src/content/spec/<locale>/about.md` (such as `zh/about.md` or `ja/about.md`). A localized About page and `hreflang` entry are emitted only when the translated file exists; otherwise the switcher falls back to the target locale homepage.
+
 ## How to Edit
 
 The first-line heading becomes the page title; the body supports all Markdown enhancements:

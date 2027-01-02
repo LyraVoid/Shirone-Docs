@@ -31,6 +31,7 @@ export const announcementConfig = withUserConfig("announcement", {
 | `link.text` | `string` | `GitHub` | 链接文本 |
 | `link.url` | `string` | GitHub | 链接地址 |
 | `link.external` | `boolean` | `true` | 标记为外链 |
+| `i18n` | `object` | — | 启用多语言时按语言覆盖 `title`、`content`、`text`、`link` |
 
 ## 渲染与行为
 
@@ -90,7 +91,7 @@ export const announcementConfig = withUserConfig("announcement", {
 
 - 想让公告支持多语言
 
-  `title` 留空走 i18n；`content` 是纯文本，多语言公告需要配合 `lang` 相关方案或按需自行处理。
+  `title` 留空走 `I18nKey.announcement`；启用[多语言与国际化](/guide/layout/i18n/)后，可在 `announcementConfig` 或 `config/announcement.yaml` 中添加 `i18n` 覆盖 `title`、`content`、`text` 与 `link`。
 
 - 公告和瞬间有什么区别
 

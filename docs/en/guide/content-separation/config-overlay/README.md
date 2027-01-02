@@ -150,6 +150,7 @@ Additional configuration files in `config/` and their roles:
 | URL Structure | `permalink.yaml` | Permanent post link formatting |
 | Code Highlighting | `expressive-code.yaml` | Code block themes and line number toggles |
 | Custom Page Lists | `devices.yaml`, `games.yaml`, `projects.yaml`, `skills.yaml` | Data sources for gear, gaming, projects, and skills pages |
+| Localization & UI Copy | `i18n.yaml` | Per-locale overrides for built-in UI strings (`I18nKey`); configs and data entries also accept optional `i18n` overrides when `localization` is enabled in `site.yaml` |
 
 ## Validation and Effect
 

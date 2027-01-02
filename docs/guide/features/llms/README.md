@@ -82,7 +82,7 @@ customSections: [
 
 ## 双仓覆盖
 
-内容仓 `config/llms.yaml` 只写想改的键即可（如 `siteSummary`、`excludeTags`）；合并规则为「对象递归合并、数组整体替换」——因此改 `corePages` / `customSections` 需要把整个清单写全。
+内容仓 `config/llms.yaml` 只写想改的键即可（如 `siteSummary`、`excludeTags`）；合并规则为「对象递归合并、数组整体替换」——因此改 `corePages` / `customSections` 需要把整个清单写全。启用[多语言与国际化](/guide/layout/i18n/)后，`corePages[]`、`customSections[]` 及其条目均支持可选 `i18n` 覆盖，各语言会独立生成 `/<prefix>/llms.txt` 与 `/<prefix>/llms-full.txt`。
 
 ## 验证
 

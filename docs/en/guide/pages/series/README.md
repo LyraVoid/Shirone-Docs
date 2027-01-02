@@ -28,6 +28,8 @@ content/ (or src/content/ in single repo)
     └── regular-post.md      # Regular post: omits the series field
 ```
 
+When [multilingual static sites](/en/guide/layout/i18n/) are enabled, place translations at `src/content/series/<locale>/<slug>.md` to override title, status, and overview metadata (falls back to default metadata when absent). Series pages are emitted for a locale only when it has listed member posts.
+
 ---
 
 ## Two Steps to Create Your First Series

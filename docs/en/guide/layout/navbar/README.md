@@ -66,7 +66,7 @@ You can insert custom external or internal navigation items:
 
 ## Content Repo Overlay (Dual-Repo Mode)
 
-In dual-repo setups, create `config/nav-bar.yaml` in the content repo:
+In dual-repo setups, create `config/nav-bar.yaml` in the content repo (use `preset` or `"$t:<I18nKey>"` so labels follow the active locale when localization is enabled):
 
 ```yaml title="config/nav-bar.yaml"
 links:
@@ -90,11 +90,13 @@ export const navbarConfig = withUserConfig("navbar", {
 })
 ```
 
-## Mobile drawer and search
+## Mobile drawer, search, and language switcher
 
 The menu button opens the mobile navigation drawer. It uses the same `links` as the top bar and expands the group containing the current page. The avatar and artwork come from the [profile settings](/en/guide/layout/footer-profile/).
 
 On a phone, the search button opens a full-screen view. On desktop, search expands on hover and shows results below the top bar. Both views offer a retry button when search fails. Press Esc to close search.
+
+When [multilingual static sites](/en/guide/layout/i18n/) are enabled, a language switcher appears to the right of the search button (a no-JS `<details>` link list that uses Swup soft switching when JS is available, preserving scroll position and archive filter queries). Nothing is rendered when localization is disabled.
 
 ## Category bar
 

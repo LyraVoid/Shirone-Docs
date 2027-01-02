@@ -82,7 +82,7 @@ customSections: [
 
 ## Dual-Repo Override
 
-In the content repo, `config/llms.yaml` only needs the keys you want to change (like `siteSummary`, `excludeTags`); merging is "recursive object merge, whole-array replacement"—so changing `corePages` / `customSections` requires writing the full list.
+In the content repo, `config/llms.yaml` only needs the keys you want to change (like `siteSummary`, `excludeTags`); merging is "recursive object merge, whole-array replacement"—so changing `corePages` / `customSections` requires writing the full list. When [multilingual static sites](/en/guide/layout/i18n/) are enabled, `corePages[]`, `customSections[]`, and their items accept optional `i18n` overrides, and each locale emits its own `/<prefix>/llms.txt` and `/<prefix>/llms-full.txt`.
 
 ## Verification
 

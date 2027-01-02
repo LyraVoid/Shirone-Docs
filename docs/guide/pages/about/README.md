@@ -12,6 +12,8 @@ permalink: /guide/pages/about/
 src/content/spec/about.md
 ```
 
+启用[多语言与国际化](/guide/layout/i18n/)时，将译文放到 `src/content/spec/<locale>/about.md`（如 `zh/about.md`、`ja/about.md`）。只有对应语言存在真实文件时才会生成该语言关于页与 `hreflang`，缺译时切换器会回退到目标语言首页。
+
 ## 编辑方式
 
 文件首行的一级标题即页面标题，正文支持全部 Markdown 增强语法：
