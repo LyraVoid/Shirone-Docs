@@ -104,9 +104,9 @@ public/images/albums/
 | --- | --- | --- | --- |
 | `layout` | `string` | `"masonry"` | 排版布局：`"masonry"`（瀑布流）或 `"grid"`（等高网格） |
 | `columns` | `number` | `3` | 桌面端列数，`1`–`6` |
-| `hidden` | `boolean` | `false` | `true` 时不显示在总览列表，但仍可通过直链访问（启用多语言时不输出 `hreflang`） |
+| `hidden` | `boolean` | `false` | `true` 时不显示在总览列表，但仍可通过直链访问 |
 | `cover` | `string` | — | 自定义封面图路径；留空时取 `cover.webp` 或第一张照片 |
-| `i18n` | `object` | — | 启用[多语言与国际化](/guide/layout/i18n/)时覆盖 `title`、`description`、`location`、`tags`、`passwordHint`；外部照片条目支持覆盖 `alt` 与 `title` |
+| `i18n` | `object` | — | 按语言改 `title`、`description`、`location`、`tags`、`passwordHint`，外链照片还能改 `alt`、`title` |
 
 ## 下一步
 

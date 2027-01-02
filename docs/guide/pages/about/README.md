@@ -12,7 +12,7 @@ permalink: /guide/pages/about/
 src/content/spec/about.md
 ```
 
-启用[多语言与国际化](/guide/layout/i18n/)时，将译文放到 `src/content/spec/<locale>/about.md`（如 `zh/about.md`、`ja/about.md`）。只有对应语言存在真实文件时才会生成该语言关于页与 `hreflang`，缺译时切换器会回退到目标语言首页。
+开了[多语言](/guide/layout/i18n/)后，译文放 `src/content/spec/<语言>/about.md`。有对应文件才生成那个语言的关于页，没有的话切换过去会跳到那个语言的首页。
 
 ## 编辑方式
 

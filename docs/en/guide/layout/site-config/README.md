@@ -32,8 +32,8 @@ export const siteConfig = withUserConfig("site", {
 | `subtitle` | `string` | — | Site subtitle used in metadata |
 | `topAppBar.contentAlign` | `left` / `center` | `center` | Desktop top app bar title and navigation alignment |
 | `lang` | `string` | `en` | UI language code, e.g. `zh_CN`, `ja` (10 built-in languages) |
-| `localization` | `object` | Disabled | Optional static multilingual site config (`enable` / `locales` / `prefixDefaultLocale`), see [Internationalization & Multilingual](/en/guide/layout/i18n/) |
-| `i18n` | `object` | — | Per-locale overrides for `title`, `subtitle`, `homeTextTitle`, and `homeTextSubtitle` when localization is enabled |
+| `localization` | `object` | Off | Turn on multilingual routing; see [Internationalization & Multilingual](/en/guide/layout/i18n/) |
+| `i18n` | `object` | — | Per-locale `title`, `subtitle`, `homeTextTitle`, and `homeTextSubtitle` |
 | `timeZone` | `string` | `Asia/Shanghai` | IANA timezone, controls timestamp formatting |
 | `toc` | `object` | Enabled, depth 2 | Right-side table of contents for article pages |
 | `progressIndicator.style` | `dual` / `single` | `dual` | Reading progress bar style at the top |
@@ -49,7 +49,7 @@ export const siteConfig = withUserConfig("site", {
 
 ### Language and Timezone
 
-`lang` controls the UI text language (navigation links, buttons, action hints), independent of the language of your written articles. Available values are listed in `src/i18n/languages/`, with 10 built-in languages including English, Simplified Chinese, Traditional Chinese, Japanese, and more. To generate multi-locale routes (such as `/`, `/zh/`, `/ja/`) and override `title`/`subtitle`/banner copy per locale, configure `localization` and `i18n`; see [Internationalization & Multilingual](/en/guide/layout/i18n/).
+`lang` controls the UI text language (navigation links, buttons, action hints), independent of the language of your written articles. Available values are listed in `src/i18n/languages/`, with 10 built-in languages including English, Simplified Chinese, Traditional Chinese, Japanese, and more. To build multiple languages at once, add `localization` as described in [Internationalization & Multilingual](/en/guide/layout/i18n/).
 
 `timeZone` uses standard IANA timezone format (such as `Asia/Shanghai`, `America/New_York`, `UTC`), decoupled from `lang`—meaning you can display an English interface with timestamps formatted to Shanghai time.
 

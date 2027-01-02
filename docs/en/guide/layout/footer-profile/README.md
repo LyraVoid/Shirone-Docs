@@ -60,7 +60,7 @@ export const profileConfig = withUserConfig("profile", {
 
 Social icons use [Iconify](https://iconify.design/) naming format (e.g. `fa6-brands:github`, `tabler:brand-twitter`, `ri:mastodon-line`).
 
-When [multilingual static sites](/en/guide/layout/i18n/) are enabled, `profileConfig` also accepts an optional `i18n` field to override `name`, `bio`, and `links` per locale.
+When [multilingual routing](/en/guide/layout/i18n/) is on, add an `i18n` block to `profileConfig` to translate `name`, `bio`, and `links`.
 
 ### Mobile drawer artwork
 

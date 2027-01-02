@@ -4,23 +4,19 @@ createTime: 2026/09/01 03:40:00
 permalink: /guide/layout/i18n/
 ---
 
-Shirone 支持两层国际化能力：内置 **10 种界面语言包**（按 `siteConfig.lang` 或页面 locale 切换 UI 词条，支持 `i18nConfig` / `config/i18n.yaml` 自定义覆盖），以及**可选的静态多语言站点**（`siteConfig.localization`，默认关闭，零额外负担）。
+Shirone 内置了 10 种界面语言，也支持把整个博客做成多语言站点。默认是关闭的，用单语言时不会多出任何东西。
 
-## 单语界面配置
+## 只改界面语言
 
-在 `src/config/siteConfig.ts`（或内容仓 `config/site.yaml`）设置默认语言：
+在 `config/site.yaml`（源码仓为 `src/config/siteConfig.ts`）里改 `lang` 就行：
 
-```ts
-export const siteConfig = withUserConfig("site", {
-  lang: "zh_CN",
-});
+```yaml
+lang: "zh_CN"
 ```
 
-内置支持 10 种语言代码：`en`、`es`、`id`、`ja`、`ko`、`th`、`tr`、`vi`、`zh_CN`、`zh_TW`。
+支持的语言代码：`en`、`es`、`id`、`ja`、`ko`、`th`、`tr`、`vi`、`zh_CN`、`zh_TW`。
 
-## 覆盖内置 UI 文案
-
-无需直接修改源码词典。在 `src/config/i18nConfig.ts`（包模式为 `shirone/config/i18nConfig.ts`）或内容仓 `config/i18n.yaml` 中按语言代码覆盖 `I18nKey`（键名见 `src/i18n/i18nKey.ts`）：
+想改某几个按钮或菜单的默认文案，不用动主题源码，在 `config/i18n.yaml`（或 `src/config/i18nConfig.ts`）里覆盖对应的键即可，键名看 `src/i18n/i18nKey.ts`：
 
 ```yaml title="config/i18n.yaml"
 zh_CN:
@@ -29,86 +25,62 @@ zh_CN:
 en:
   home: "Home"
   search: "Search"
-ja:
-  home: "ホーム"
-  search: "検索"
 ```
 
-带 `{placeholder}` 的文案必须保留同名占位符。该配置只处理界面固定词条，不翻译文章正文或数据内容。
+文案里如果有 `{page}` 这种占位符，改的时候留着别删。这里只管界面上的固定文字，不管文章和配置里的内容。
 
-## 开启静态多语言站点（可选）
+## 开启多语言站点
 
-在 `src/config/siteConfig.ts` 或内容仓 `config/site.yaml` 中启用 `localization`：
+在 `config/site.yaml`（或 `src/config/siteConfig.ts`）里加上 `localization`：
 
 ```yaml title="config/site.yaml"
 lang: "zh_CN"
 localization:
   enable: true
-  # 字典代码 → 单段 URL 前缀；默认语言必须列出
   locales:
     zh_CN: "/"
     en: "/en/"
     ja: "/ja/"
-  # 默认语言是否也带前缀；true 时默认语言不能使用 "/"
   prefixDefaultLocale: false
 ```
 
-### 四套标识与校验规则
+这样中文还在 `/`，英文走 `/en/`，日文走 `/ja/`。想让默认语言也带前缀（比如 `/zh/`），把 `zh_CN` 改成 `"/zh/"`，再把 `prefixDefaultLocale` 设为 `true`。根路径会自动跳到 `/zh/`，已经公开过的旧链接记得在托管平台配一下跳转。
 
-- **字典代码**：`en`、`es`、`id`、`ja`、`ko`、`th`、`tr`、`vi`、`zh_CN`、`zh_TW` 之一；
-- **URL 前缀**：单段 URL 安全字符（如 `/zh/`、`/en/`、`/ja/`），不能重复、嵌套或占用保留路由（`archive`、`categories`、`tags`、`series`、`about`、`posts`、`rss`、`atom`、`robots.txt`、`sitemap-index.xml`、`sitemap-0.xml`、`llms.txt`、`llms-full.txt`、`_astro`、`pagefind`、`404`）；
-- **`<html lang>` / `hreflang`**：由代码自动派生（如 `zh_CN` → `zh-CN`）；
-- **内容目录名**：支持代码、前缀段或别名（如 `zh_CN` 接受 `zh`、`zh_CN`、`zh-cn`）；
-- 默认语言必须位于 `locales` 中，且 `prefixDefaultLocale` 必须与默认语言是否使用 `/` 一致，冲突会在构建时直接报错并列出双方。
+前缀只能写一层路径，别重复，也别和 `posts`、`archive`、`404` 这些已有页面重名。默认语言必须写进 `locales`。
 
-### 默认中文站点
+### 暂时关掉多语言
 
-- **单语中文站（保留历史译文目录时）**：设 `lang: "zh_CN"`、`enable: false` 并保留 `locales`。默认语言目录（如 `posts/zh/`）会归一化到根路径保留，`en/`、`ja/` 等非默认目录继续排除。只有确认已删除译文目录后，才可移除整个 `localization` 块。
-- **中文默认 + 多语言**：设 `lang: "zh_CN"`、`enable: true`、`locales: { zh_CN: "/", en: "/en/", ja: "/ja/" }`。中文在 `/`、英文在 `/en/`、日文在 `/ja/`。若默认中文也需要 `/zh/` 前缀，将 `prefixDefaultLocale` 设为 `true`（根路径会静态跳转到 `/zh/`，旧链接需在托管侧配置重定向）。
+仓库里还留着 `en/`、`ja/` 这些译文目录时，把 `enable` 改成 `false` 就行，别急着删 `locales`。这样默认语言的目录（比如 `posts/zh/`）照样会按根路径发布，其他语言目录不会编进去。等译文目录真删干净了，再把整个 `localization` 块去掉。
 
-## 翻译内容与译文关联
+## 放译文文件
 
-- **文章（`posts/`）**：目录优先于 frontmatter `lang`，都没有则归默认语言；冲突或未知代码会报错。不同语言可用不同 slug、`alias` 或 `permalink`，推荐填写相同的 `translationKey` 显式关联译文；未填写时仅语言目录内相对源路径相同的文章自动关联。草稿排除；`hidden: true` 不进入公开列表、订阅、搜索与译文等价组。
-- **关于页（`spec/`）**：默认语言为 `spec/about.md`，译文为 `spec/<locale>/about.md`。仅在对应语言存在真实文件时生成页面与 `hreflang`，缺译时切换器回退目标语言首页。
-- **瞬间（`moments/`）**：译文放在 `moments/<locale>/<同名文件>.md`。每个语言列表只收录该语言条目，缺译不会回退默认语言正文。
-- **系列（`series/`）**：译文放在 `series/<locale>/<slug>.md` 覆盖标题、状态与总览（缺译回退默认语言元数据）；仅在该语言存在已列出成员文章时生成系列页。
-- **相册（`public/images/albums/<id>/info.json`）**：相册支持可选 `i18n` 覆盖 `title`、`description`、`location`、`tags`、`passwordHint`，外部照片条目支持 `alt`、`title`。隐藏相册不输出 `hreflang`。
+- **文章（`posts/`）**：按语言建目录就行，比如 `posts/zh/`、`posts/en/`、`posts/ja/`。不想放子目录也可以在 frontmatter 里写 `lang`，两者都写时以目录为准。同一篇文章的各语言版本建议填同一个 `translationKey`，文件名和 slug 可以各写各的；不填的话，只有放在语言目录里、相对路径完全一样的文件会自动配对。隐藏文章（`hidden: true`）不会和译文配对。
+- **关于页（`spec/`）**：默认放 `spec/about.md`，译文放 `spec/en/about.md`、`spec/ja/about.md`。有哪个语言的文件就生成哪个语言的页面，没有的话切换过去会跳到那个语言的首页。
+- **瞬间（`moments/`）**：译文放 `moments/<语言>/<同名文件>.md`。每个语言的动态页只显示这个语言写过的内容，缺哪条就不显示哪条，不会拿默认语言顶上。
+- **系列（`series/`）**：译文放 `series/<语言>/<slug>.md`，用来换标题、状态和简介；没翻译就继续用默认语言的简介。只有这个语言里有文章用到该系列，才会生成系列页。
+- **相册（`public/images/albums/<id>/info.json`）**：加一段 `i18n` 就能改 `title`、`description`、`location`、`tags` 和 `passwordHint`，外链照片条目也能改 `alt` 和 `title`。
 
-## 配置与数据 `i18n` 覆盖
+## 改配置和数据里的文字
 
-仅在 `localization.enable: true` 时生效（按字段浅合并，数组整体替换）：
+打开 `localization` 后，下面这些地方都可以加一段 `i18n`，没写的语言和字段会用回默认值（数组是整组替换，改的时候把列表写全）：
 
-- `siteConfig`：`title`、`subtitle`、`homeTextTitle`、`homeTextSubtitle`
-- `profileConfig`：`name`、`bio`、`links`
-- `announcementConfig`：`title`、`content`、`text`、`link`
-- `llmsConfig`：`corePages[]`、`customSections[]` 及其子项
-- `devicesConfig` / `gamesConfig` / `projectsConfig` / `skillsConfig` / `timelineConfig`：`categories[]`
-- `src/data/*.ts`：各数据条目的展示字段
-- `navBarConfig` / `config/nav-bar.yaml`：内置 `preset` 与 `"$t:<I18nKey>"` 均随当前页面语言动态解析；普通字面量保持原样。
+- `site.yaml`：`title`、`subtitle`、`homeTextTitle`、`homeTextSubtitle`
+- `profile.yaml`：`name`、`bio`、`links`
+- `announcement.yaml`：`title`、`content`、`text`、`link`
+- `llms.yaml`：`corePages`、`customSections` 和里面的条目
+- `devices.yaml`、`games.yaml`、`projects.yaml`、`skills.yaml`、`timeline.yaml`：`categories`
+- `data/*.ts`：各个数据页条目里的标题、简介、标签等文字
 
-## 切换、SEO、搜索与 404
+导航栏 `config/nav-bar.yaml` 用 `preset` 的项会自动跟着换语言；自定义项想跟着换，把 `name` 写成 `"$t:more"` 这种内置词条引用就行，直接写中文或英文会原样保留。
 
-- **无刷新切换**：语言切换器位于顶栏搜索按钮右侧，无 JS 时为原生 `<details>` 链接列表；开启 JS 时经 Swup 软切换保持滚动位置、顶栏与侧栏状态不闪白，同步抽屉、右键菜单、横幅、公告、页脚、悬浮按钮与元数据，归档页保留 `category`、`tag`、`uncategorized` 查询与 hash。文字动画尊重 `prefers-reduced-motion` 与站点“减少动效”设置。
-- **零额外负担（关闭时）**：不生成 `[locale]` 路由、切换器 DOM/CSS/JS、404 跳转脚本与 `LocalizationRuntime`，客户端词典仅含 `siteConfig.lang`，并忽略所有 `i18n` 覆盖。
-- **SEO 与端点**：自指 canonical，真实译文互指 `hreflang`，仅在存在默认语言版本时输出 `x-default`；各语言独立生成 `rss.xml`、`atom.xml`、`llms.txt`、`llms-full.txt` 与 `widget-data/calendar.json`。
-- **Pagefind 搜索**：索引按 `<html lang>` 隔离，目标语言无索引时返回空结果，不会回退到其他语言。
-- **404**：根 `404.html` 的内联脚本按 `base` 与路径首段识别语言并跳转到 `/<prefix>/404/`；所有 404 页面均 `noindex` 并从 sitemap 剔除。
-- **范围外**：远端 Memos 动态、Anime 快照条目文本、音频内嵌元数据与评论区内容保持来源语言。
+## 切换语言、搜索和 404
 
-## 验证命令
+打开多语言后，顶栏搜索按钮右边会出现语言切换器。切语言不用整页刷新，滚动位置会留着，顶栏、菜单、侧栏、横幅和页脚文字会一起换过去；没有 JS 时也能当普通链接点。
 
-```bash
-pnpm content:validate          # 双仓 YAML 校验
-pnpm check:localization-disabled # 关闭多语言产物审计
-npx astro check
-pnpm build                     # 生产构建并按语言生成 Pagefind 索引
-```
+每种语言有自己的订阅源、`llms.txt` 和站内搜索索引，某个语言还没文章时搜索结果就是空的，不会串到别的语言。访问不存在的 `/en/...` 或 `/ja/...` 路径时，根 `404.html` 会跳到对应语言的 `404/` 页面。
 
-## 新增内置界面语言（开发）
+远端拉来的 Memos 动态、番剧快照、音频文件里的信息和评论区内容不会翻译，原本是什么语言就显示什么语言。
 
-如需在 10 种内置语言之外新增语言词典：
+## 想加新语言词典
 
-1. 在 `src/i18n/languages/` 复制最接近的词典，保持 key 名不变并翻译 value；
-2. 在 `src/i18n/locale-aliases.ts` 与 `src/i18n/translation.ts` 登记新语言；
-3. 为全部语言同步补齐新增的 `I18nKey`；
-4. 运行 `npx astro check` 与 `pnpm build` 验证。
+内置 10 种之外的语言需要改源码：复制 `src/i18n/languages/` 里最接近的一份，保留键名只翻值，然后补齐到 `src/i18n/locale-aliases.ts` 和 `src/i18n/translation.ts`。

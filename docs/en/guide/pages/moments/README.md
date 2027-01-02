@@ -15,7 +15,7 @@ src/content/moments/
 └── 2026-08-08-late-night-coding.md
 ```
 
-When [multilingual static sites](/en/guide/layout/i18n/) are enabled, place same-named translations under `src/content/moments/<locale>/` (such as `zh/` or `ja/`). Each locale timeline includes only entries belonging to that locale and does not fall back to default-locale body text.
+With [multilingual routing](/en/guide/layout/i18n/) on, put same-named translations under `src/content/moments/<locale>/`. Each language lists only its own entries.
 
 ## Use Memos for Moments
 

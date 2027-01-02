@@ -15,7 +15,7 @@ src/content/moments/
 └── 2026-08-08-late-night-coding.md
 ```
 
-启用[多语言与国际化](/guide/layout/i18n/)后，可在 `src/content/moments/<locale>/`（如 `zh/`、`ja/`）放置同名译文文件。各语言时间线仅收录对应语言的动态，缺译条目不会回退展示默认语言正文。
+开了[多语言](/guide/layout/i18n/)后，把译文放到 `src/content/moments/<语言>/` 里，文件名保持一致。每个语言只显示自己写过的动态，缺哪条就不显示。
 
 ## 接入 Memos
 

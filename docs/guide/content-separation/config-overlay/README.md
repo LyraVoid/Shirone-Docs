@@ -150,7 +150,7 @@ links:
 | 链接规范 | `permalink.yaml` | 文章 URL 永久链接结构规范 |
 | 代码显示 | `expressive-code.yaml` | 代码块语法高亮主题与行号开关 |
 | 页面独立卡片 | `devices.yaml`、`games.yaml`、`projects.yaml`、`skills.yaml` | 装备、游戏、开源项目与个人技能页的数据源 |
-| 多语言与词条 | `i18n.yaml` | 按语言代码覆盖内置界面固定词条（`I18nKey`）；各配置与数据条目也可在启用 `site.yaml` 的 `localization` 时填写可选 `i18n` 覆盖 |
+| 界面文案 | `i18n.yaml` | 按语言改界面上的固定按钮和菜单文字 |
 
 ## 校验与生效机制
 

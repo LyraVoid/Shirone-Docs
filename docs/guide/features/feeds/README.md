@@ -53,7 +53,7 @@ Allow: /
 Sitemap: https://example.com/sitemap-index.xml
 ```
 
-它不再屏蔽 `/_astro/` 静态资源目录，并声明 Sitemap 地址（自动遵循 `siteConfig.site` 与 `base`）。同时 `src/config/sitemapFilter.ts` 会自动从 Sitemap 中剔除已关闭页面、`/rss/` 与 `/atom/` 引导页以及首页分页路径（如 `/2/`、`/zh/2/`）。启用[多语言与国际化](/guide/layout/i18n/)时，每种语言都会独立输出各自的 `rss.xml`、`atom.xml`、`llms.txt` 与 `llms-full.txt`。
+它不再屏蔽 `/_astro/`，只声明 Sitemap 地址。站点地图里也不会放已关闭页面、`/rss/` 和 `/atom/` 引导页，还有首页分页（如 `/2/`、`/zh/2/`）。开了[多语言](/guide/layout/i18n/)后，每种语言各有自己的 `rss.xml`、`atom.xml`、`llms.txt` 和 `llms-full.txt`。
 
 ---
 

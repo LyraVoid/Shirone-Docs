@@ -31,7 +31,7 @@ export const announcementConfig = withUserConfig("announcement", {
 | `link.text` | `string` | `GitHub` | Link text |
 | `link.url` | `string` | GitHub | Link URL |
 | `link.external` | `boolean` | `true` | Marked as external |
-| `i18n` | `object` | — | Per-locale overrides for `title`, `content`, `text`, and `link` when localization is enabled |
+| `i18n` | `object` | — | Per-locale `title`, `content`, `text`, and `link` |
 
 ## Rendering and Behavior
 
@@ -91,7 +91,7 @@ By default it shows only on the **home page**, pinned at the top of the sidebar.
 
 - Multilingual announcements
 
-  An empty `title` uses `I18nKey.announcement`. When [multilingual static sites](/en/guide/layout/i18n/) are enabled, add an `i18n` object to `announcementConfig` or `config/announcement.yaml` to override `title`, `content`, `text`, and `link`.
+  An empty `title` uses the active language's default title. With [multilingual routing](/en/guide/layout/i18n/) on, add `i18n` in the config to translate `title`, `content`, `text`, and `link`.
 
 - Announcement vs. Moments
 

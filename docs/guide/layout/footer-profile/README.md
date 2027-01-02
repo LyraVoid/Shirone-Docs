@@ -76,7 +76,7 @@ export const profileConfig = withUserConfig("profile", {
 | `name` | `string` | 显示名称（侧栏卡片、RSS 作者） |
 | `bio` | `string` | 一句话简介 |
 | `links` | `array` | 社交链接清单 |
-| `i18n` | `object` | 可选多语言覆盖（启用 `localization` 时生效，支持 `name`、`bio`、`links`），详见[多语言与国际化](/guide/layout/i18n/) |
+| `i18n` | `object` | 开了[多语言](/guide/layout/i18n/)时按语言改 `name`、`bio`、`links` |
 
 ### 头像路径规则
 

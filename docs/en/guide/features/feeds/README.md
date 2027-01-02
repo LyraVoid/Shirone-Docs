@@ -53,7 +53,7 @@ Allow: /
 Sitemap: https://example.com/sitemap-index.xml
 ```
 
-It no longer blocks `/_astro/` assets and declares the Sitemap URL (respecting `siteConfig.site` and `base`). `src/config/sitemapFilter.ts` also trims disabled pages, `/rss/` and `/atom/` guide pages, and homepage pagination routes (such as `/2/` or `/zh/2/`). When [multilingual static sites](/en/guide/layout/i18n/) are enabled, each locale emits its own `rss.xml`, `atom.xml`, `llms.txt`, and `llms-full.txt`.
+It no longer blocks `/_astro/` and declares the Sitemap URL. Disabled pages, `/rss/` and `/atom/` guide pages, and homepage pagination (like `/2/` or `/zh/2/`) are left out of the sitemap. With [multilingual routing](/en/guide/layout/i18n/) on, each language gets its own `rss.xml`, `atom.xml`, `llms.txt`, and `llms-full.txt`.
 
 ---
 

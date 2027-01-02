@@ -123,7 +123,7 @@ Section below
 `Inline code`
 ```
 
-Shirone integrates `remark-cjk-friendly` and `remark-cjk-friendly-gfm-strikethrough`, so `**`, `*`, and `~~` parse cleanly directly next to full-width CJK punctuation (quotes, parentheses, periods).
+`**`, `*`, and `~~` also work right next to full-width CJK punctuation (quotes, parentheses, periods) with no extra spaces.
 
 ### Links
 

@@ -123,7 +123,7 @@ interface SiteConfig {
 `行内代码`
 ```
 
-Shirone 已集成 `remark-cjk-friendly` 与 `remark-cjk-friendly-gfm-strikethrough`，`**`、`*`、`~~` 紧贴中日韩全角标点（如引号、括号、句号）时均可正常解析。
+中文引号、括号和句号紧贴 `**`、`*`、`~~` 时也能正常渲染，不用手动加空格。
 
 ### 2. 超链接
 
